@@ -148,3 +148,5 @@ java -Dfile.encoding=UTF-8 -Dsun.stdout.encoding=UTF-8 -Dsun.stderr.encoding=UTF
 - v2.1.0（Java）2026-12-01：基线小队四人署名；暖纸 + 松柏绿视觉升级；新增校历、期末安排、普通话、图像采集、水电、教室借用、校车、体育场馆 8 条宁大公开口径；修 `headers already sent`，补安全响应头与登录限流；回归扩到 131 项。
 - v2.0.0（Java）2026-11-28：Java 重写、59 条知识、四态知识库、工单闭环、118 项测试、全套文档。
 - v1.0.0（Python/Flask）2026-11：课程第一次迭代，已被本版替代，旧包保留在 `项目包2/` 供对比。
+#   C a m p u s - Q - A  
+ 
