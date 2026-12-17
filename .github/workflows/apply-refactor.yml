@@ -40,14 +40,16 @@ jobs:
             exit 1
           }
           trap 'fail $LINENO "$BASH_COMMAND"' ERR
-          echo "start v4 $(date -u)" >> "$LOG"
+          echo "start v5 $(date -u)" >> "$LOG"
           echo "downloading..." >> "$LOG"
           ok=0
-          for i in 1 2 3 4 5; do
-            code=$(curl -sSL -X POST -o /tmp/campus-qa.tar.gz -w '%{http_code}' "https://temp.sh/uSlLl/campus-qa-v2.2.0.tar.gz" || true)
+          for i in 1 2 3; do
+            code=$(curl -sSL -X POST -o /tmp/campus-qa.tar.gz -w '%{http_code}' "https://temp.sh/LqDzF/campus-qa-v2.2.0.tar.gz" || true)
             size=$(stat -c%s /tmp/campus-qa.tar.gz 2>/dev/null || echo 0)
             echo "attempt $i http=$code size=$size" >> "$LOG"
             if [ "$code" = "200" ] && [ "$size" -gt 1000000 ]; then ok=1; break; fi
+            head -c 200 /tmp/campus-qa.tar.gz >> "$LOG" 2>/dev/null || true
+            echo >> "$LOG"
             sleep 10
           done
           [ "$ok" = "1" ]
@@ -61,7 +63,6 @@ jobs:
           echo "extracted: $(ls -A | tr '\n' ' ')" >> "$LOG"
           echo "workflows kept: $(ls .github/workflows | tr '\n' ' ')" >> "$LOG"
           git add -A
-          git status --short | head -30 >> "$LOG"
           echo "staged total: $(git diff --cached --name-only | wc -l)" >> "$LOG"
           git $BOT commit -q -m "refactor: 重构为 Spring Boot 3.5 工程形态（对齐 Study_room）"
           echo "committed $(git rev-parse --short HEAD)" >> "$LOG"
