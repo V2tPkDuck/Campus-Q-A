@@ -29,8 +29,9 @@ jobs:
             git add -f wf-progress.txt
             git $BOT commit -q -m "ci: workflow log" >/dev/null 2>&1 || true
             git push -f origin HEAD:wf-log >/dev/null 2>&1 || true
-            git fetch -q origin refactor/spring-boot-layout || true
-            git reset -q --hard FETCH_HEAD || true
+            git reset -q --soft HEAD~1 || true
+            git rm -q --cached wf-progress.txt >/dev/null 2>&1 || true
+            rm -f wf-progress.txt
           }
           fail() {
             trap - ERR
@@ -39,8 +40,7 @@ jobs:
             exit 1
           }
           trap 'fail $LINENO "$BASH_COMMAND"' ERR
-          echo "start v3 $(date -u)" >> "$LOG"
-          pushlog
+          echo "start v4 $(date -u)" >> "$LOG"
           echo "downloading..." >> "$LOG"
           ok=0
           for i in 1 2 3 4 5; do
@@ -54,15 +54,15 @@ jobs:
           echo "download ok" >> "$LOG"
           echo "61b2fcd96023d7e0749ba662c89b105a8b4ac2751e89055dd85b6d178f242cd8  /tmp/campus-qa.tar.gz" | sha256sum -c - >> "$LOG" 2>&1
           echo "sha256 ok" >> "$LOG"
-          pushlog
           shopt -s dotglob
           find . -mindepth 1 -maxdepth 1 ! -name .git ! -name .github -exec rm -rf {} +
           find .github -mindepth 1 -maxdepth 1 ! -name workflows -exec rm -rf {} +
           tar -xzf /tmp/campus-qa.tar.gz -C . --exclude='./.github/workflows' --exclude='./.github/workflows/*'
           echo "extracted: $(ls -A | tr '\n' ' ')" >> "$LOG"
           echo "workflows kept: $(ls .github/workflows | tr '\n' ' ')" >> "$LOG"
-          pushlog
           git add -A
+          git status --short | head -30 >> "$LOG"
+          echo "staged total: $(git diff --cached --name-only | wc -l)" >> "$LOG"
           git $BOT commit -q -m "refactor: 重构为 Spring Boot 3.5 工程形态（对齐 Study_room）"
           echo "committed $(git rev-parse --short HEAD)" >> "$LOG"
           git push origin HEAD:refactor/spring-boot-layout >> "$LOG" 2>&1
