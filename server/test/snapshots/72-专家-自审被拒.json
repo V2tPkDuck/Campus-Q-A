@@ -1,0 +1,11 @@
+{
+  "status" : 403,
+  "body" : {
+    "ok" : false,
+    "error" : {
+      "code" : "cross_review_required",
+      "message" : "不能审核自己提交的条目，请由其他审核员处理"
+    },
+    "details" : { }
+  }
+}

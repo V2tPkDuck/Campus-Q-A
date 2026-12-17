@@ -1,0 +1,35 @@
+{
+  "status" : 200,
+  "body" : {
+    "ok" : true,
+    "data" : {
+      "hit" : false,
+      "ask_id" : 35,
+      "item" : null,
+      "related" : [ ],
+      "suggestions" : [ {
+        "id" : 41,
+        "question" : "学费电子票据在哪里查？",
+        "score" : 26
+      }, {
+        "id" : 60,
+        "question" : "快递点在哪里？校内有快递驿站吗？",
+        "score" : 18
+      }, {
+        "id" : 4,
+        "question" : "毕业后档案去哪里了？怎么查？",
+        "score" : 18
+      }, {
+        "id" : 9,
+        "question" : "学校这学期的校历在哪看？什么时候开学、放寒假？",
+        "score" : 13
+      }, {
+        "id" : 30,
+        "question" : "宿舍水电费怎么查、怎么充值？突然停电了怎么办？",
+        "score" : 12
+      } ],
+      "confidence" : 26,
+      "safety" : null
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "status" : 400,
+  "body" : {
+    "ok" : false,
+    "error" : {
+      "code" : "validation",
+      "message" : "这条提问没有命中知识条目，无法评价"
+    },
+    "details" : { }
+  }
+}

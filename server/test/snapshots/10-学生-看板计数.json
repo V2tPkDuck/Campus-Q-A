@@ -1,0 +1,21 @@
+{
+  "status" : 200,
+  "body" : {
+    "ok" : true,
+    "data" : {
+      "kb" : {
+        "pending_review" : 1,
+        "draft" : 1,
+        "published" : 65,
+        "archived" : 1
+      },
+      "tickets" : {
+        "pending" : 2,
+        "accepted" : 1,
+        "answered" : 1,
+        "closed" : 1,
+        "cancelled" : 0
+      }
+    }
+  }
+}

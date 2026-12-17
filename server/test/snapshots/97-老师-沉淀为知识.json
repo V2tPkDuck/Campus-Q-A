@@ -1,0 +1,33 @@
+{
+  "status" : 200,
+  "body" : {
+    "ok" : true,
+    "data" : {
+      "id" : 71,
+      "category_id" : 6,
+      "category_name" : "图书馆与学习空间",
+      "question" : "测试工单：图书馆研修室空调太冷，能否调高温度？",
+      "answer" : "已联系后勤维修班组，今天下午会到现场检查空调；如仍未处理，请拨后勤报修电话或在本工单追问。",
+      "steps" : [ ],
+      "dept" : "教务处学籍科",
+      "channel" : "",
+      "basis" : "",
+      "tags" : [ ],
+      "source_note" : "由工单 WX-20261029-0001 沉淀，待补充政策依据与公开来源",
+      "status" : "draft",
+      "status_label" : "草稿",
+      "version" : 1,
+      "author_name" : "王老师",
+      "reviewer_name" : "",
+      "review_note" : "",
+      "created_at" : "2026-10-29 09:00",
+      "updated_at" : "2026-10-29 09:00",
+      "published_at" : "",
+      "views" : 0,
+      "helpful" : 0,
+      "unhelpful" : 0,
+      "helpful_rate" : 0.0,
+      "bookmarked" : false
+    }
+  }
+}

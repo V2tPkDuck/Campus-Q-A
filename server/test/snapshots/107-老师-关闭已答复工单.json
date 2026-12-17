@@ -1,0 +1,32 @@
+{
+  "status" : 200,
+  "body" : {
+    "ok" : true,
+    "data" : {
+      "id" : 3,
+      "code" : "WX-20261123-0001",
+      "user_id" : 3,
+      "user_name" : "周予安",
+      "question" : "补办校园卡后图书馆闸机刷不进，当天能进馆吗？",
+      "category_id" : 7,
+      "category_name" : "校园卡与缴费",
+      "status" : "closed",
+      "status_label" : "已关闭",
+      "priority" : "normal",
+      "priority_label" : "普通",
+      "assignee_id" : 5,
+      "assignee_name" : "陈老师",
+      "answer" : "补卡后门禁和闸机权限一般隔天同步。当天可以先用“校园码”被扫或刷脸通过；如果闸机没有刷脸设备，请到一楼服务台出示新卡和身份证登记入馆。隔天仍无法通行，请把卡号报给楼栋管理员或图书馆一楼服务台（87600880）更新权限。",
+      "answer_at" : "2026-10-28 15:20:00",
+      "closed_at" : "2026-10-29 09:00",
+      "rating" : null,
+      "rating_comment" : "",
+      "kb_item_id" : 0,
+      "created_at" : "2026-10-24 09:05:00",
+      "updated_at" : "2026-10-29 09:00",
+      "waiting_hours" : 119.9,
+      "waiting_text" : "已办结，用时 5.0 天",
+      "slow" : false
+    }
+  }
+}

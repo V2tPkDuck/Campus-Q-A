@@ -1,0 +1,38 @@
+{
+  "status" : 200,
+  "body" : {
+    "ok" : true,
+    "data" : {
+      "total" : 1,
+      "page" : 1,
+      "size" : 5,
+      "items" : [ {
+        "id" : 8,
+        "category_id" : 2,
+        "category_name" : "教务与选课",
+        "question" : "课程免听、免修要满足什么条件？",
+        "answer" : "免听适用于已掌握课程内容且成绩优良的学生，需在开课前提出申请，经任课教师和开课学院同意；免修一般要求先通过课程考核或完成学分认定（如转专业、校际交流）。思政课、体育课、实验实践类课程通常不予免听免修。各学院细则不同，以开课学院规定为准。",
+        "steps" : [ "1. 开学第1周向开课学院提交申请", "2. 附成绩单、证书等证明材料", "3. 任课教师与开课学院审核", "4. 报教务处备案" ],
+        "dept" : "开课学院 / 教务处",
+        "channel" : "线下办理",
+        "basis" : "各学院免听免修实施细则",
+        "tags" : [ "免听", "免修", "学分认定" ],
+        "source_note" : "教学模拟整理：条款以各学院免听免修细则为准",
+        "status" : "pending_review",
+        "status_label" : "待审核",
+        "version" : 2,
+        "author_name" : "王老师",
+        "reviewer_name" : "",
+        "review_note" : "",
+        "created_at" : "2026-09-07 09:56:00",
+        "updated_at" : "2026-10-17 11:28:00",
+        "published_at" : "",
+        "views" : 60,
+        "helpful" : 27,
+        "unhelpful" : 6,
+        "helpful_rate" : 81.8,
+        "bookmarked" : false
+      } ]
+    }
+  }
+}

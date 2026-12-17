@@ -1,0 +1,67 @@
+{
+  "status" : 200,
+  "body" : {
+    "ok" : true,
+    "data" : {
+      "total" : 2,
+      "items" : [ {
+        "id" : 1,
+        "code" : "WX-20261126-0001",
+        "user_id" : 1,
+        "user_name" : "张小满",
+        "question" : "宿舍楼热水供应时间太短，晚上十一点就停了，能不能延长到十二点？",
+        "category_id" : 5,
+        "category_name" : "宿舍与住宿",
+        "status" : "pending",
+        "status_label" : "待受理",
+        "priority" : "urgent",
+        "priority_label" : "紧急",
+        "assignee_id" : 0,
+        "assignee_name" : "",
+        "answer" : "",
+        "answer_at" : "",
+        "closed_at" : "",
+        "rating" : null,
+        "rating_comment" : "",
+        "kb_item_id" : 0,
+        "created_at" : "2026-10-27 21:40:00",
+        "updated_at" : "2026-10-27 21:40:00",
+        "waiting_hours" : 35.3,
+        "waiting_text" : "已等待 1.5 天",
+        "slow" : false
+      }, {
+        "id" : 5,
+        "code" : "WX-20261125-0001",
+        "user_id" : 1,
+        "user_name" : "张小满",
+        "question" : "转专业面试一般问什么？需要准备作品或成绩单吗？",
+        "category_id" : 2,
+        "category_name" : "教务与选课",
+        "status" : "accepted",
+        "status_label" : "处理中",
+        "priority" : "normal",
+        "priority_label" : "普通",
+        "assignee_id" : 4,
+        "assignee_name" : "王老师",
+        "answer" : "",
+        "answer_at" : "",
+        "closed_at" : "",
+        "rating" : null,
+        "rating_comment" : "",
+        "kb_item_id" : 0,
+        "created_at" : "2026-10-26 14:20:00",
+        "updated_at" : "2026-10-27 09:10:00",
+        "waiting_hours" : 66.7,
+        "waiting_text" : "处理中，已等待 2.8 天",
+        "slow" : true
+      } ],
+      "counts" : {
+        "pending" : 2,
+        "accepted" : 1,
+        "answered" : 1,
+        "closed" : 1,
+        "cancelled" : 0
+      }
+    }
+  }
+}

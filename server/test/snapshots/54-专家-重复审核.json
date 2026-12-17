@@ -1,0 +1,13 @@
+{
+  "status" : 409,
+  "body" : {
+    "ok" : false,
+    "error" : {
+      "code" : "conflict",
+      "message" : "只有待审核条目可以审核"
+    },
+    "details" : {
+      "current_status" : "published"
+    }
+  }
+}

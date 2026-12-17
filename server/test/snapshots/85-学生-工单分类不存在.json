@@ -1,0 +1,11 @@
+{
+  "status" : 400,
+  "body" : {
+    "ok" : false,
+    "error" : {
+      "code" : "validation",
+      "message" : "分类不存在"
+    },
+    "details" : { }
+  }
+}

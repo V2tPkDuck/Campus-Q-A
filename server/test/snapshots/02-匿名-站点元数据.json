@@ -1,0 +1,108 @@
+{
+  "status" : 200,
+  "body" : {
+    "ok" : true,
+    "data" : {
+      "app" : "宁事通 · 校园事务问答系统",
+      "version" : "2.2.0 (Spring Boot)",
+      "threshold" : 0.45,
+      "categories" : [ {
+        "id" : 1,
+        "name" : "学籍与档案",
+        "slug" : "xueji",
+        "description" : "学籍异动、证明开具、档案转递",
+        "count" : 4
+      }, {
+        "id" : 2,
+        "name" : "教务与选课",
+        "slug" : "jiaowu",
+        "description" : "选课退课、转专业、培养方案",
+        "count" : 5
+      }, {
+        "id" : 3,
+        "name" : "考试与成绩",
+        "slug" : "kaoshi",
+        "description" : "缓考补考、成绩复核、重修",
+        "count" : 8
+      }, {
+        "id" : 4,
+        "name" : "奖助学金与资助",
+        "slug" : "zizhu",
+        "description" : "助学贷款、困难认定、奖助学金",
+        "count" : 6
+      }, {
+        "id" : 5,
+        "name" : "宿舍与住宿",
+        "slug" : "sushe",
+        "description" : "调寝、校外住宿、住宿费、门禁",
+        "count" : 6
+      }, {
+        "id" : 6,
+        "name" : "图书馆与学习空间",
+        "slug" : "tushuguan",
+        "description" : "借阅、续借、座位与研修室",
+        "count" : 6
+      }, {
+        "id" : 7,
+        "name" : "校园卡与缴费",
+        "slug" : "xiaoyuanka",
+        "description" : "一卡通挂失补办、学杂费",
+        "count" : 5
+      }, {
+        "id" : 8,
+        "name" : "请假与考勤",
+        "slug" : "qingjia",
+        "description" : "请假审批、课堂考勤、旷课处理",
+        "count" : 3
+      }, {
+        "id" : 9,
+        "name" : "实习就业",
+        "slug" : "jiuye",
+        "description" : "三方协议、解约、就业方案与档案",
+        "count" : 4
+      }, {
+        "id" : 10,
+        "name" : "毕业与学位",
+        "slug" : "biye",
+        "description" : "毕业条件、学位授予、离校手续",
+        "count" : 5
+      }, {
+        "id" : 11,
+        "name" : "校园服务与信息化",
+        "slug" : "wangluo",
+        "description" : "校园网、邮箱、班车、体育场馆",
+        "count" : 7
+      }, {
+        "id" : 12,
+        "name" : "安全与心理支持",
+        "slug" : "anquan",
+        "description" : "心理咨询、危机干预、报警求助",
+        "count" : 6
+      } ],
+      "demo" : {
+        "password" : "123456",
+        "accounts" : [ {
+          "username" : "20230001",
+          "name" : "张小满",
+          "role" : "学生"
+        }, {
+          "username" : "20230002",
+          "name" : "林清和",
+          "role" : "学生"
+        }, {
+          "username" : "jwc01",
+          "name" : "王老师",
+          "role" : "业务老师（教务处）"
+        }, {
+          "username" : "xsc01",
+          "name" : "陈老师",
+          "role" : "业务老师（学生处）"
+        }, {
+          "username" : "review01",
+          "name" : "李老师",
+          "role" : "审核专家"
+        } ]
+      }
+    }
+  }
+}

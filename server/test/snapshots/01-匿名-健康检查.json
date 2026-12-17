@@ -1,0 +1,13 @@
+{
+  "status" : 200,
+  "body" : {
+    "ok" : true,
+    "data" : {
+      "status" : "ok",
+      "app" : "宁事通 · 校园事务问答系统",
+      "version" : "2.2.0 (Spring Boot)",
+      "time" : "2026-10-29 09:00",
+      "db" : "68 items"
+    }
+  }
+}

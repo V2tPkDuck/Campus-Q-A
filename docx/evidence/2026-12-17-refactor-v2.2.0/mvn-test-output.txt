@@ -1,0 +1,165 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------------< edu.campus:campus-qa >------------------------
+[INFO] Building 宁事通 · 校园事务问答系统 2.2.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.4.1:clean (default-clean) @ campus-qa ---
+[INFO] Deleting E:\软件 系统\校园事务问答系统\campus-qa\server\target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ campus-qa ---
+[INFO] Copying 6 resources from resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ campus-qa ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 29 source files with javac [debug parameters release 17] to target\classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ campus-qa ---
+[INFO] Copying 0 resource from test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ campus-qa ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 5 source files with javac [debug parameters release 17] to target\test-classes
+[INFO] /E:/软件 系统/校园事务问答系统/campus-qa/server/test/campusqa/TestHttp.java: E:\软件 系统\校园事务问答系统\campus-qa\server\test\campusqa\TestHttp.java使用了未经检查或不安全的操作。
+[INFO] /E:/软件 系统/校园事务问答系统/campus-qa/server/test/campusqa/TestHttp.java: 有关详细信息, 请使用 -Xlint:unchecked 重新编译。
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ campus-qa ---
+[WARNING] useSystemClassLoader setting has no effect when not forking
+[WARNING] The parameter forkCount should likely not be 0. Forking a JVM for tests improves test accuracy. Ensure to have a <forkCount> >= 1.
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] Running campusqa.ContentRegressionTest
+15:42:05.622 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [campusqa.ContentRegressionTest]: ContentRegressionTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+15:42:05.752 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration campusqa.CampusQaApplication for test class campusqa.ContentRegressionTest
+15:42:05.929 [main] INFO org.springframework.boot.devtools.restart.RestartApplicationListener -- Restart disabled due to context in which it is running
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-12-17T15:42:06.277+08:00  INFO 23380 --- [campus-qa] [           main] campusqa.ContentRegressionTest           : Starting ContentRegressionTest using Java 18.0.2.1 with PID 23380 (started by 86177 in E:\软件 系统\校园事务问答系统\campus-qa\server)
+2026-12-17T15:42:06.279+08:00  INFO 23380 --- [campus-qa] [           main] campusqa.ContentRegressionTest           : No active profile set, falling back to 1 default profile: "default"
+2026-12-17T15:42:07.616+08:00  INFO 23380 --- [campus-qa] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+2026-12-17T15:42:07.757+08:00  INFO 23380 --- [campus-qa] [           main] o.s.b.a.w.s.WelcomePageHandlerMapping    : Adding welcome page: class path resource [static/index.html]
+2026-12-17T15:42:08.307+08:00  INFO 23380 --- [campus-qa] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-17T15:42:08.530+08:00  INFO 23380 --- [campus-qa] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:content user=SA
+2026-12-17T15:42:08.533+08:00  INFO 23380 --- [campus-qa] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-17T15:42:08.730+08:00  INFO 23380 --- [campus-qa] [           main] campusqa.ContentRegressionTest           : Started ContentRegressionTest in 2.802 seconds (process running for 11.394)
+2026-12-17T15:42:08.965+08:00  INFO 23380 --- [campus-qa] [           main] campusqa.platform.SeedData               : 演示数据已导入：68 条知识、7 个用户、5 个工单
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.264 s -- in campusqa.ContentRegressionTest
+[INFO] Running campusqa.RequestValidationTest
+2026-12-17T15:42:09.781+08:00  INFO 23380 --- [campus-qa] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [campusqa.RequestValidationTest]: RequestValidationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-17T15:42:09.794+08:00  INFO 23380 --- [campus-qa] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration campusqa.CampusQaApplication for test class campusqa.RequestValidationTest
+2026-12-17T15:42:09.800+08:00  INFO 23380 --- [campus-qa] [           main] o.s.b.d.r.RestartApplicationListener     : Restart disabled due to context in which it is running
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-12-17T15:42:09.828+08:00  INFO 23380 --- [campus-qa] [           main] campusqa.RequestValidationTest           : Starting RequestValidationTest using Java 18.0.2.1 with PID 23380 (started by 86177 in E:\软件 系统\校园事务问答系统\campus-qa\server)
+2026-12-17T15:42:09.828+08:00  INFO 23380 --- [campus-qa] [           main] campusqa.RequestValidationTest           : No active profile set, falling back to 1 default profile: "default"
+2026-12-17T15:42:10.126+08:00  INFO 23380 --- [campus-qa] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+2026-12-17T15:42:10.151+08:00  INFO 23380 --- [campus-qa] [           main] o.s.b.a.w.s.WelcomePageHandlerMapping    : Adding welcome page: class path resource [static/index.html]
+2026-12-17T15:42:10.278+08:00  INFO 23380 --- [campus-qa] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Starting...
+2026-12-17T15:42:10.280+08:00  INFO 23380 --- [campus-qa] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-2 - Added connection conn10: url=jdbc:h2:mem:validation user=SA
+2026-12-17T15:42:10.281+08:00  INFO 23380 --- [campus-qa] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Start completed.
+2026-12-17T15:42:10.368+08:00  INFO 23380 --- [campus-qa] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-17T15:42:10.368+08:00  INFO 23380 --- [campus-qa] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-17T15:42:10.369+08:00  INFO 23380 --- [campus-qa] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-17T15:42:10.382+08:00  INFO 23380 --- [campus-qa] [           main] campusqa.RequestValidationTest           : Started RequestValidationTest in 0.584 seconds (process running for 13.047)
+2026-12-17T15:42:10.561+08:00  INFO 23380 --- [campus-qa] [           main] campusqa.platform.SeedData               : 演示数据已导入：68 条知识、7 个用户、5 个工单
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.140 s -- in campusqa.RequestValidationTest
+[INFO] Running campusqa.RouteSnapshotTest
+2026-12-17T15:42:10.933+08:00  INFO 23380 --- [campus-qa] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [campusqa.RouteSnapshotTest]: RouteSnapshotTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-17T15:42:10.937+08:00  INFO 23380 --- [campus-qa] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration campusqa.CampusQaApplication for test class campusqa.RouteSnapshotTest
+2026-12-17T15:42:10.944+08:00  INFO 23380 --- [campus-qa] [           main] o.s.b.d.r.RestartApplicationListener     : Restart disabled due to context in which it is running
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-12-17T15:42:10.965+08:00  INFO 23380 --- [campus-qa] [           main] campusqa.RouteSnapshotTest               : Starting RouteSnapshotTest using Java 18.0.2.1 with PID 23380 (started by 86177 in E:\软件 系统\校园事务问答系统\campus-qa\server)
+2026-12-17T15:42:10.965+08:00  INFO 23380 --- [campus-qa] [           main] campusqa.RouteSnapshotTest               : No active profile set, falling back to 1 default profile: "default"
+2026-12-17T15:42:11.153+08:00  INFO 23380 --- [campus-qa] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+2026-12-17T15:42:11.170+08:00  INFO 23380 --- [campus-qa] [           main] o.s.b.a.w.s.WelcomePageHandlerMapping    : Adding welcome page: class path resource [static/index.html]
+2026-12-17T15:42:11.234+08:00  INFO 23380 --- [campus-qa] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Starting...
+2026-12-17T15:42:11.236+08:00  INFO 23380 --- [campus-qa] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-3 - Added connection conn20: url=jdbc:h2:mem:snapshot user=SA
+2026-12-17T15:42:11.237+08:00  INFO 23380 --- [campus-qa] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Start completed.
+2026-12-17T15:42:11.265+08:00  INFO 23380 --- [campus-qa] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-17T15:42:11.265+08:00  INFO 23380 --- [campus-qa] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-17T15:42:11.265+08:00  INFO 23380 --- [campus-qa] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-17T15:42:11.270+08:00  INFO 23380 --- [campus-qa] [           main] campusqa.RouteSnapshotTest               : Started RouteSnapshotTest in 0.327 seconds (process running for 13.935)
+2026-12-17T15:42:11.321+08:00  INFO 23380 --- [campus-qa] [           main] campusqa.platform.SeedData               : 演示数据已导入：68 条知识、7 个用户、5 个工单
+【快照】全部用例与基线一致
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.007 s -- in campusqa.RouteSnapshotTest
+[INFO] Running campusqa.WorkflowIntegrationTest
+2026-12-17T15:42:11.952+08:00  INFO 23380 --- [campus-qa] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [campusqa.WorkflowIntegrationTest]: WorkflowIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-17T15:42:11.954+08:00  INFO 23380 --- [campus-qa] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration campusqa.CampusQaApplication for test class campusqa.WorkflowIntegrationTest
+2026-12-17T15:42:11.957+08:00  INFO 23380 --- [campus-qa] [           main] o.s.b.d.r.RestartApplicationListener     : Restart disabled due to context in which it is running
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-12-17T15:42:11.981+08:00  INFO 23380 --- [campus-qa] [           main] campusqa.WorkflowIntegrationTest         : Starting WorkflowIntegrationTest using Java 18.0.2.1 with PID 23380 (started by 86177 in E:\软件 系统\校园事务问答系统\campus-qa\server)
+2026-12-17T15:42:11.981+08:00  INFO 23380 --- [campus-qa] [           main] campusqa.WorkflowIntegrationTest         : No active profile set, falling back to 1 default profile: "default"
+2026-12-17T15:42:12.296+08:00  INFO 23380 --- [campus-qa] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 0 (http)
+2026-12-17T15:42:12.313+08:00  INFO 23380 --- [campus-qa] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-17T15:42:12.313+08:00  INFO 23380 --- [campus-qa] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.55]
+2026-12-17T15:42:12.355+08:00  INFO 23380 --- [campus-qa] [           main] o.apache.catalina.loader.WebappLoader    : Unknown class loader [jdk.internal.loader.ClassLoaders$PlatformClassLoader@4b1aa6] of class [class jdk.internal.loader.ClassLoaders$PlatformClassLoader]
+2026-12-17T15:42:12.375+08:00  INFO 23380 --- [campus-qa] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-17T15:42:12.376+08:00  INFO 23380 --- [campus-qa] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 393 ms
+2026-12-17T15:42:12.442+08:00  INFO 23380 --- [campus-qa] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+2026-12-17T15:42:12.455+08:00  INFO 23380 --- [campus-qa] [           main] o.s.b.a.w.s.WelcomePageHandlerMapping    : Adding welcome page: class path resource [static/index.html]
+2026-12-17T15:42:12.505+08:00  INFO 23380 --- [campus-qa] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-4 - Starting...
+2026-12-17T15:42:12.508+08:00  INFO 23380 --- [campus-qa] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-4 - Added connection conn30: url=jdbc:h2:mem:wf user=SA
+2026-12-17T15:42:12.508+08:00  INFO 23380 --- [campus-qa] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-4 - Start completed.
+2026-12-17T15:42:12.719+08:00  INFO 23380 --- [campus-qa] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 10233 (http) with context path '/'
+2026-12-17T15:42:12.725+08:00  INFO 23380 --- [campus-qa] [           main] campusqa.WorkflowIntegrationTest         : Started WorkflowIntegrationTest in 0.768 seconds (process running for 15.39)
+2026-12-17T15:42:12.791+08:00  INFO 23380 --- [campus-qa] [           main] campusqa.platform.SeedData               : 演示数据已导入：68 条知识、7 个用户、5 个工单
+2026-12-17T15:42:12.891+08:00  INFO 23380 --- [campus-qa] [o-auto-1-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-17T15:42:12.891+08:00  INFO 23380 --- [campus-qa] [o-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-17T15:42:12.892+08:00  INFO 23380 --- [campus-qa] [o-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.426 s -- in campusqa.WorkflowIntegrationTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 23, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  15.679 s
+[INFO] Finished at: 2026-12-17T15:42:14+08:00
+[INFO] ------------------------------------------------------------------------
+2026-12-17T15:42:14.394+08:00  INFO 23380 --- [campus-qa] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-12-17T15:42:14.395+08:00  INFO 23380 --- [campus-qa] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-12-17T15:42:14.398+08:00  INFO 23380 --- [campus-qa] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Shutdown initiated...
+2026-12-17T15:42:14.398+08:00  INFO 23380 --- [campus-qa] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Shutdown completed.
+2026-12-17T15:42:14.400+08:00  INFO 23380 --- [campus-qa] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Shutdown initiated...
+2026-12-17T15:42:14.400+08:00  INFO 23380 --- [campus-qa] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Shutdown completed.
+2026-12-17T15:42:14.402+08:00  INFO 23380 --- [campus-qa] [ionShutdownHook] o.s.b.w.e.tomcat.GracefulShutdown        : Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-17T15:42:14.812+08:00  INFO 23380 --- [campus-qa] [tomcat-shutdown] o.s.b.w.e.tomcat.GracefulShutdown        : Graceful shutdown complete
+2026-12-17T15:42:14.819+08:00  INFO 23380 --- [campus-qa] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-4 - Shutdown initiated...
+2026-12-17T15:42:14.819+08:00  INFO 23380 --- [campus-qa] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-4 - Shutdown completed.

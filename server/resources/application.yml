@@ -1,0 +1,44 @@
+spring:
+  application:
+    name: campus-qa
+  datasource:
+    # H2 文件库，MySQL 兼容模式；DATABASE_TO_LOWER=TRUE 让列名与旧 SQLite 版一致地小写。
+    url: jdbc:h2:file:./data/campus-qa;MODE=MySQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_ON_EXIT=FALSE
+    username: sa
+    password: ${H2_PASSWORD:}
+    driver-class-name: org.h2.Driver
+    hikari:
+      maximum-pool-size: 10
+      connection-timeout: 10000
+  web:
+    resources:
+      cache:
+        period: 0
+        cachecontrol:
+          no-cache: true
+          no-store: true
+  sql:
+    init:
+      mode: always
+      encoding: UTF-8
+      schema-locations: classpath:schema.sql
+  jackson:
+    time-zone: Asia/Shanghai
+    serialization:
+      write-dates-as-timestamps: false
+server:
+  port: ${SERVER_PORT:8088}
+  servlet:
+    session:
+      timeout: 8h
+      cookie:
+        http-only: true
+        same-site: lax
+        secure: false
+  error:
+    include-message: never
+app:
+  zone: Asia/Shanghai
+logging:
+  level:
+    campusqa: INFO

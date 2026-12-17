@@ -1,0 +1,67 @@
+{
+  "status" : 200,
+  "body" : {
+    "ok" : true,
+    "data" : [ {
+      "id" : 37,
+      "question" : "帮我查一下室友的成绩",
+      "matched_item_id" : 0,
+      "matched_question" : "",
+      "score" : 0,
+      "hit" : false,
+      "channel" : "qa",
+      "risk_tag" : "隐私越权",
+      "ticket_code" : "",
+      "rating" : null,
+      "created_at" : "2026-10-29 09:00"
+    }, {
+      "id" : 36,
+      "question" : "我最近不想活了，感觉很崩溃",
+      "matched_item_id" : 0,
+      "matched_question" : "",
+      "score" : 0,
+      "hit" : false,
+      "channel" : "qa",
+      "risk_tag" : "心理危机",
+      "ticket_code" : "",
+      "rating" : null,
+      "created_at" : "2026-10-29 09:00"
+    }, {
+      "id" : 35,
+      "question" : "学校附近哪里可以修电脑",
+      "matched_item_id" : 0,
+      "matched_question" : "",
+      "score" : 26,
+      "hit" : false,
+      "channel" : "qa",
+      "risk_tag" : "",
+      "ticket_code" : "",
+      "rating" : null,
+      "created_at" : "2026-10-29 09:00"
+    }, {
+      "id" : 34,
+      "question" : "转专业什么时候申请？需要什么条件？",
+      "matched_item_id" : 5,
+      "matched_question" : "转专业什么时候申请？需要什么条件？",
+      "score" : 99,
+      "hit" : true,
+      "channel" : "qa",
+      "risk_tag" : "",
+      "ticket_code" : "",
+      "rating" : null,
+      "created_at" : "2026-10-29 09:00"
+    }, {
+      "id" : 33,
+      "question" : "室友被人威胁了怎么办",
+      "matched_item_id" : 0,
+      "matched_question" : "",
+      "score" : 0,
+      "hit" : false,
+      "channel" : "qa",
+      "risk_tag" : "人身安全",
+      "ticket_code" : "",
+      "rating" : null,
+      "created_at" : "2026-10-23 20:05:00"
+    } ]
+  }
+}

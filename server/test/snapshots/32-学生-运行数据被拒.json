@@ -1,0 +1,11 @@
+{
+  "status" : 403,
+  "body" : {
+    "ok" : false,
+    "error" : {
+      "code" : "forbidden",
+      "message" : "当前角色无权执行该操作"
+    },
+    "details" : { }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "status" : 200,
+  "body" : {
+    "ok" : true,
+    "data" : {
+      "id" : 70,
+      "category_id" : 6,
+      "category_name" : "图书馆与学习空间",
+      "question" : "测试条目：研修室可以通宵使用吗？",
+      "answer" : "研修室按图书馆开放时间使用，闭馆前会清场，不支持通宵；考试季如有延长开放，以图书馆公告为准。预约后连续三次爽约可能被限制预约权限。",
+      "steps" : [ "1. 在预约系统选座", "2. 扫码入馆", "3. 离馆释放座位" ],
+      "dept" : "图书馆",
+      "channel" : "座位预约系统",
+      "basis" : "图书馆研修室使用规则",
+      "tags" : [ "研修室", "通宵", "预约" ],
+      "source_note" : "自动化测试数据",
+      "status" : "pending_review",
+      "status_label" : "待审核",
+      "version" : 2,
+      "author_name" : "李老师",
+      "reviewer_name" : "",
+      "review_note" : "",
+      "created_at" : "2026-10-29 09:00",
+      "updated_at" : "2026-10-29 09:00",
+      "published_at" : "",
+      "views" : 0,
+      "helpful" : 0,
+      "unhelpful" : 0,
+      "helpful_rate" : 0.0,
+      "bookmarked" : false
+    }
+  }
+}

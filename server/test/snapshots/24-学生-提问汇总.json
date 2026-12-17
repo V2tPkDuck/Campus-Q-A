@@ -1,0 +1,13 @@
+{
+  "status" : 200,
+  "body" : {
+    "ok" : true,
+    "data" : {
+      "asks" : 15,
+      "hits" : 10,
+      "hit_rate" : 66.7,
+      "tickets" : 2,
+      "bookmarks" : 2
+    }
+  }
+}

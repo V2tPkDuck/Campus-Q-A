@@ -1,0 +1,11 @@
+{
+  "status" : 400,
+  "body" : {
+    "ok" : false,
+    "error" : {
+      "code" : "validation",
+      "message" : "满意度必须是 1-5 星"
+    },
+    "details" : { }
+  }
+}

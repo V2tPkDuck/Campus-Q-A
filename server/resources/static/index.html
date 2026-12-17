@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>宁事通 · 宁波大学校园事务问答系统</title>
+  <link rel="stylesheet" href="/assets/app.css?v=20261207a">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">宁</div>
+    <div class="brand-text">
+      <h1>宁事通 · 校园事务问答</h1>
+      <p>宁波大学 · 基线小队 · 知识问答</p>
+    </div>
+  </div>
+  <div class="topbar-mid">
+    <div class="crumb"><span>工作台</span><span class="sep">/</span><b id="crumbNow">智能问答</b></div>
+  </div>
+  <div class="topbar-right" id="userbox"></div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <nav id="nav"></nav>
+    <div class="side-card">
+      <b>宁波大学 · 基线小队</b>
+      <p>崔乐天 · 排祖拉 · 赵晗琪 · 鄢凌霄<br>软件工程课程项目，答复为教学模拟整理，不代表学校正式口径。</p>
+      <span class="ver" id="sideVer">v2.2.0 · Spring Boot 3.5</span>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="wrap">
+      <!-- ================= 智能问答 ================= -->
+      <section class="pane" id="pane-ask">
+        <div class="hero">
+          <div class="hero-top">
+            <div>
+              <span class="eyebrow">智能问答</span>
+              <h2>校园事务，问一句就有口径</h2>
+              <p class="sub">答案来自经审核发布的条目；命中不了会给出相近问题，并可一键转人工工单。</p>
+            </div>
+            <div class="hero-stats" id="heroStats"></div>
+          </div>
+          <div class="askbox">
+            <textarea id="questionInput" rows="2" maxlength="200"
+                      placeholder="例如：转专业什么时候能申请？校园卡丢了怎么补？成绩不对怎么复核？"></textarea>
+            <div class="askbox-foot">
+              <span class="kbd-hint"><kbd>Ctrl</kbd> + <kbd>Enter</kbd> 发送 · 最多 200 字</span>
+              <span class="kbd-hint" id="charCount">0 / 200</span>
+              <button class="primary-btn" id="askBtn">提问</button>
+            </div>
+          </div>
+          <div class="cat-row" id="catRow"></div>
+          <div class="hot" id="hotList"></div>
+        </div>
+        <div class="ask-intro" id="askIntro">
+          <div class="intro-lead">
+            <span class="eyebrow">怎么用</span>
+            <b>一句自然语言<br>走到能办理的那一步</b>
+          </div>
+          <div class="intro-grid">
+            <div class="intro-item"><i>01</i><b>说清楚场景</b><p>带上身份、校区、时间点。比如“梅山校区大一，想申请寒假留宿”。</p></div>
+            <div class="intro-item"><i>02</i><b>看口径与部门</b><p>命中后核对匹配度、办理步骤、责任部门和来源链接，再决定要不要办。</p></div>
+            <div class="intro-item"><i>03</i><b>不确定就转工单</b><p>未命中或情况特殊，一键转人工；答复、评价、沉淀知识全程留痕。</p></div>
+          </div>
+        </div>
+        <div id="answerArea"></div>
+      </section>
+
+      <!-- ================= 工单 ================= -->
+      <section class="pane" id="pane-tickets" hidden>
+        <div class="pane-head">
+          <div>
+            <span class="eyebrow">工单</span>
+            <h2 id="ticketTitle">我的工单</h2>
+            <p class="sub" id="ticketSub">从提交到答复、评价，每一步都可追溯</p>
+          </div>
+          <div class="head-actions">
+            <div class="search-wrap"><input type="search" id="ticketSearch" placeholder="搜工单号或问题"></div>
+            <button class="ghost-btn" id="ticketRefresh">刷新</button>
+          </div>
+        </div>
+        <div class="segmented" id="ticketFilters" style="margin-bottom:12px"></div>
+        <div id="ticketBanner"></div>
+        <div id="ticketList" class="list"></div>
+      </section>
+
+      <!-- ================= 我的提问 ================= -->
+      <section class="pane" id="pane-logs" hidden>
+        <div class="pane-head">
+          <div>
+            <span class="eyebrow">记录</span>
+            <h2>我的提问</h2>
+            <p class="sub">最近 50 次提问的命中情况、匹配口径与后续工单，都可以回看</p>
+          </div>
+          <div class="head-actions">
+            <button class="ghost-btn" id="logRefresh">刷新</button>
+          </div>
+        </div>
+        <div class="kpi-grid" id="logKpis"></div>
+        <div id="logList" class="list"></div>
+      </section>
+
+      <!-- ================= 知识库 ================= -->
+      <section class="pane" id="pane-kb" hidden>
+        <div class="pane-head">
+          <div>
+            <span class="eyebrow">知识库</span>
+            <h2>口径维护</h2>
+            <p class="sub" id="kbSub">草稿经审核后才会对外生效，发布即参与检索</p>
+          </div>
+          <div class="head-actions">
+            <select id="kbCat" class="small-select" title="按事务分类筛选"></select>
+            <div class="search-wrap"><input type="search" id="kbSearch" placeholder="搜索标题、关键词、答复"></div>
+            <button class="primary-btn" id="kbNew">＋ 新建条目</button>
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px">
+          <div class="segmented" id="kbFilters"></div>
+          <button class="ghost-btn" id="kbExport" style="margin-left:auto">导出 CSV</button>
+        </div>
+        <div id="kbList" class="list"></div>
+        <div id="kbPager" style="display:flex;justify-content:center;gap:8px;margin-top:14px"></div>
+      </section>
+
+      <!-- ================= 待审核 ================= -->
+      <section class="pane" id="pane-review" hidden>
+        <div class="pane-head">
+          <div>
+            <span class="eyebrow">审核</span>
+            <h2>待审核条目</h2>
+            <p class="sub">通过后才会上线；不能审核自己提交的条目（交叉审核）</p>
+          </div>
+          <div class="head-actions">
+            <button class="ghost-btn" id="reviewRefresh">刷新</button>
+          </div>
+        </div>
+        <div id="reviewBanner"></div>
+        <div id="reviewList" class="list"></div>
+      </section>
+
+      <!-- ================= 收藏 ================= -->
+      <section class="pane" id="pane-bookmarks" hidden>
+        <div class="pane-head">
+          <div>
+            <span class="eyebrow">收藏</span>
+            <h2>我收藏的口径</h2>
+            <p class="sub">办事前先看一遍，政策更新时条目版本会变化</p>
+          </div>
+        </div>
+        <div id="bookmarkList" class="list"></div>
+      </section>
+
+      <!-- ================= 运行数据 ================= -->
+      <section class="pane" id="pane-stats" hidden>
+        <div class="pane-head">
+          <div>
+            <span class="eyebrow">运行数据</span>
+            <h2>问答与工单概览</h2>
+            <p class="sub">命中率、处理时效、知识库状态与未命中线索</p>
+          </div>
+          <div class="head-actions">
+            <button class="ghost-btn" id="statsRefresh">刷新</button>
+            <button class="ghost-btn" id="exportMissed">导出未命中清单</button>
+          </div>
+        </div>
+        <div id="statsArea"></div>
+      </section>
+
+      <!-- ================= 说明 ================= -->
+      <section class="pane" id="pane-help" hidden>
+        <div class="pane-head">
+          <div>
+            <span class="eyebrow">说明</span>
+            <h2>能力边界与口径来源</h2>
+            <p class="sub">知道系统能做什么、不能做什么，比答案本身更重要</p>
+          </div>
+        </div>
+        <div class="doc-grid">
+          <div class="doc-card">
+            <h3>◍ 能做什么</h3>
+            <p>把分散在通知、办事指南里的口径整理成知识条目。学生用自然语言提问即可得到带责任部门、办理渠道与更新时间的答复；命中不了或问题复杂时转成工单，由事务老师人工答复，学生确认后可评价。</p>
+          </div>
+          <div class="doc-card">
+            <h3>⊘ 不能做什么</h3>
+            <p>不查询个人成绩、学籍、缴费等隐私数据，不替代责任部门的正式答复，不做法律、医疗判断。涉及心理危机、人身安全、急救、诈骗等问题，直接给出求助渠道并要求转人工。</p>
+          </div>
+          <div class="doc-card">
+            <h3>◎ 答案怎么来</h3>
+            <p>每条答案由事务老师撰写、审核专家交叉审核后发布，页面显示版本与更新时间；政策变动时旧条目归档、新条目重新走审核，避免按过期口径办事。</p>
+          </div>
+          <div class="doc-card">
+            <h3>⌘ 检索怎么算</h3>
+            <p>用 IDF 加权的“问句覆盖度”比较问题与标题、关键词、分类、正文的吻合程度，字符级与词组级混合以容忍同义改写；分数低于阈值的提问进入未命中清单，而不是硬凑一个答案。</p>
+          </div>
+          <div class="doc-card">
+            <h3>⛁ 数据存在哪</h3>
+            <p>全部数据存在本机 H2 文件库（<code>server/data/campus-qa.mv.db</code>，MySQL 兼容模式），由 Spring JDBC + HikariCP 访问；表结构在 <code>schema.sql</code>，种子数据由 <code>SeedData</code> 一次生成，删除该文件后重启即可重建。</p>
+          </div>
+          <div class="doc-card">
+            <h3>▣ 角色怎么分</h3>
+            <p>学生只能读已发布口径并提交/追问工单；业务老师维护条目、受理答复；审核专家负责审核，且不能审核自己提交的条目，避免“自写自审”。</p>
+          </div>
+          <div class="doc-card">
+            <h3>⌖ 资料从哪里来</h3>
+            <p>优先引用宁波大学教务处、研究生院、后勤管理处、体育学院、信息公开网等公开页面，条目末尾保留原文链接与检索月份。涉及电话、金额、时间节点的，均注明“以责任部门当年通知为准”。</p>
+          </div>
+          <div class="doc-card">
+            <h3>✦ 谁做的</h3>
+            <p>宁波大学 · 基线小队：崔乐天、排祖拉、赵晗琪、鄢凌霄。软件工程课程项目，目标是把“能查到、能照办、能追责”的口径治理流程跑通。</p>
+          </div>
+        </div>
+        <div class="doc-note">
+          <b>5 分钟演示路线</b>
+          <ol class="route">
+            <li>学生登录 → 问“转专业什么时候能申请”，看答复卡里的置信度、办理步骤与责任部门。</li>
+            <li>问一个库里没有的问题（如“学校附近哪里可以修电脑”）→ 未命中 → 一键转人工工单。</li>
+            <li>换业务老师账号 → 工单处理页受理并答复；答复后可“沉淀为知识草稿”。</li>
+            <li>换审核专家账号 → 待审核列表交叉审核，通过后学生立即可检索到。</li>
+            <li>运行数据页看命中率、工单状态、近 7 天趋势与未命中清单，必要时导出 CSV 补录。</li>
+          </ol>
+        </div>
+        <div class="doc-note">
+          <b>教学模拟声明</b><br>
+          本系统为宁波大学《软件工程》课程项目，由基线小队（崔乐天、排祖拉、赵晗琪、鄢凌霄）完成。账号、部门与答复内容为教学模拟整理，电话与金额等细节以学校官网与责任部门通知为准；检索阈值等参数为课程校准的候选值，详见 <code>docs/架构决策记录_草案.md</code>。
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<div class="modal-mask" id="modalMask" hidden><div class="modal" id="modalBox"></div></div>
+<div class="toast" id="toast" hidden></div>
+<script src="/assets/app.js?v=20261207a"></script>
+</body>
+</html>

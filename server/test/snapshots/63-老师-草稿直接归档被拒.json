@@ -1,0 +1,13 @@
+{
+  "status" : 409,
+  "body" : {
+    "ok" : false,
+    "error" : {
+      "code" : "conflict",
+      "message" : "当前状态不能执行该操作"
+    },
+    "details" : {
+      "current_status" : "draft"
+    }
+  }
+}
