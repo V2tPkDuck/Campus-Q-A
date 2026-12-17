@@ -13,43 +13,56 @@ permissions:
 jobs:
   apply:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
         with:
           ref: refactor/spring-boot-layout
           fetch-depth: 0
-
-      - name: Download payload
+      - name: Apply payload
         run: |
-          set -euo pipefail
+          set -uo pipefail
+          LOG=/tmp/progress.log
+          BOT="-c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com"
+          pushlog() {
+            cp "$LOG" wf-progress.txt
+            git add -f wf-progress.txt
+            git $BOT commit -q -m "ci: workflow log" >/dev/null 2>&1 || true
+            git push -f origin HEAD:wf-log >/dev/null 2>&1 || true
+            git fetch -q origin refactor/spring-boot-layout || true
+            git reset -q --hard FETCH_HEAD || true
+          }
+          fail() {
+            trap - ERR
+            echo "!! FAILED at line $1: $2" >> "$LOG"
+            pushlog
+            exit 1
+          }
+          trap 'fail $LINENO "$BASH_COMMAND"' ERR
+          echo "start $(date -u)" >> "$LOG"
+          pushlog
+          echo "downloading..." >> "$LOG"
           ok=0
           for i in 1 2 3 4 5; do
             code=$(curl -sSL -X POST -o /tmp/campus-qa.tar.gz -w '%{http_code}' "https://temp.sh/uSlLl/campus-qa-v2.2.0.tar.gz" || true)
             size=$(stat -c%s /tmp/campus-qa.tar.gz 2>/dev/null || echo 0)
-            echo "attempt $i http=$code size=$size"
+            echo "attempt $i http=$code size=$size" >> "$LOG"
             if [ "$code" = "200" ] && [ "$size" -gt 1000000 ]; then ok=1; break; fi
-            sleep 15
+            sleep 10
           done
-          test "$ok" = "1"
-          echo "61b2fcd96023d7e0749ba662c89b105a8b4ac2751e89055dd85b6d178f242cd8  /tmp/campus-qa.tar.gz" | sha256sum -c -
-
-      - name: Replace working tree
-        run: |
-          set -euo pipefail
+          [ "$ok" = "1" ]
+          echo "download ok" >> "$LOG"
+          echo "61b2fcd96023d7e0749ba662c89b105a8b4ac2751e89055dd85b6d178f242cd8  /tmp/campus-qa.tar.gz" | sha256sum -c - >> "$LOG" 2>&1
+          echo "sha256 ok" >> "$LOG"
+          pushlog
           shopt -s dotglob
           find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
           tar -xzf /tmp/campus-qa.tar.gz -C .
-          ls -la
-
-      - name: Commit and push
-        run: |
-          set -euo pipefail
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          echo "extracted: $(ls -A | tr '\n' ' ')" >> "$LOG"
+          pushlog
           git add -A
-          git commit -m "refactor: 重构为 Spring Boot 3.5 工程形态（对齐 Study_room）"
-          for i in 1 2 3; do
-            if git push origin HEAD:refactor/spring-boot-layout; then break; fi
-            echo "push retry $i"; git pull --rebase origin refactor/spring-boot-layout || true; sleep 5
-          done
+          git $BOT commit -q -m "refactor: 重构为 Spring Boot 3.5 工程形态（对齐 Study_room）"
+          echo "committed $(git rev-parse --short HEAD)" >> "$LOG"
+          git push origin HEAD:refactor/spring-boot-layout >> "$LOG" 2>&1
+          echo "push ok $(date -u)" >> "$LOG"
+          pushlog
