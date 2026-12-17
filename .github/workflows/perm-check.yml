@@ -1,0 +1,18 @@
+name: perm-check
+on: push
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: refactor/spring-boot-layout
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          echo "ok $(date -u)" > perm_check.txt
+          git add perm_check.txt
+          git commit -m "ci: permission check"
+          git push origin HEAD:refactor/spring-boot-layout
