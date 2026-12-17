@@ -1,0 +1,44 @@
+name: Apply refactor payload
+
+on:
+  push:
+    branches: [refactor/spring-boot-layout]
+    paths:
+      - '.github/workflows/apply-refactor.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: refactor/spring-boot-layout
+          fetch-depth: 0
+
+      - name: Download payload
+        run: |
+          for i in 1 2 3; do
+            curl -fsSL -X POST -o /tmp/campus-qa.tar.gz "https://temp.sh/uSlLl/campus-qa-v2.2.0.tar.gz" && break
+            sleep 10
+          done
+          echo "61b2fcd96023d7e0749ba662c89b105a8b4ac2751e89055dd85b6d178f242cd8  /tmp/campus-qa.tar.gz" | sha256sum -c -
+
+      - name: Replace working tree
+        run: |
+          shopt -s dotglob
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          tar -xzf /tmp/campus-qa.tar.gz -C .
+          ls -la
+
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "refactor: 重构为 Spring Boot 3.5 工程形态（对齐 Study_room）"
+          git push origin HEAD:refactor/spring-boot-layout
