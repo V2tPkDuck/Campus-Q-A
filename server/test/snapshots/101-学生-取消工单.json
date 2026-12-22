@@ -1,0 +1,32 @@
+{
+  "status" : 200,
+  "body" : {
+    "ok" : true,
+    "data" : {
+      "id" : 7,
+      "code" : "WX-20261029-0002",
+      "user_id" : 1,
+      "user_name" : "张小满",
+      "question" : "测试工单：校园卡补办进度怎么查？",
+      "category_id" : 7,
+      "category_name" : "校园卡与缴费",
+      "status" : "cancelled",
+      "status_label" : "已取消",
+      "priority" : "normal",
+      "priority_label" : "普通",
+      "assignee_id" : 0,
+      "assignee_name" : "",
+      "answer" : "",
+      "answer_at" : "",
+      "closed_at" : "",
+      "rating" : null,
+      "rating_comment" : "",
+      "kb_item_id" : 0,
+      "created_at" : "2026-10-29 09:00",
+      "updated_at" : "2026-10-29 09:00",
+      "waiting_hours" : 0.0,
+      "waiting_text" : "已取消",
+      "slow" : false
+    }
+  }
+}

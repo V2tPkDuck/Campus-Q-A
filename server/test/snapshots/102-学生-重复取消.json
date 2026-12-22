@@ -1,0 +1,13 @@
+{
+  "status" : 409,
+  "body" : {
+    "ok" : false,
+    "error" : {
+      "code" : "conflict",
+      "message" : "只有待受理的工单可以取消"
+    },
+    "details" : {
+      "current_status" : "cancelled"
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "status" : 200,
+  "body" : {
+    "ok" : true,
+    "data" : {
+      "total" : 2,
+      "items" : [ {
+        "id" : 1,
+        "code" : "WX-20261126-0001",
+        "user_id" : 1,
+        "user_name" : "张小满",
+        "question" : "宿舍楼热水供应时间太短，晚上十一点就停了，能不能延长到十二点？",
+        "category_id" : 5,
+        "category_name" : "宿舍与住宿",
+        "status" : "pending",
+        "status_label" : "待受理",
+        "priority" : "urgent",
+        "priority_label" : "紧急",
+        "assignee_id" : 0,
+        "assignee_name" : "",
+        "answer" : "",
+        "answer_at" : "",
+        "closed_at" : "",
+        "rating" : null,
+        "rating_comment" : "",
+        "kb_item_id" : 0,
+        "created_at" : "2026-10-27 21:40:00",
+        "updated_at" : "2026-10-27 21:40:00",
+        "waiting_hours" : 35.3,
+        "waiting_text" : "已等待 1.5 天",
+        "slow" : false
+      }, {
+        "id" : 2,
+        "code" : "WX-20261124-0002",
+        "user_id" : 2,
+        "user_name" : "林清和",
+        "question" : "辅修的学士学位证书什么时候发？需要单独申请吗？",
+        "category_id" : 10,
+        "category_name" : "毕业与学位",
+        "status" : "pending",
+        "status_label" : "待受理",
+        "priority" : "normal",
+        "priority_label" : "普通",
+        "assignee_id" : 0,
+        "assignee_name" : "",
+        "answer" : "",
+        "answer_at" : "",
+        "closed_at" : "",
+        "rating" : null,
+        "rating_comment" : "",
+        "kb_item_id" : 0,
+        "created_at" : "2026-10-25 10:12:00",
+        "updated_at" : "2026-10-25 10:12:00",
+        "waiting_hours" : 94.8,
+        "waiting_text" : "已等待 3.9 天",
+        "slow" : true
+      } ],
+      "counts" : {
+        "pending" : 2,
+        "accepted" : 1,
+        "answered" : 1,
+        "closed" : 1,
+        "cancelled" : 0
+      }
+    }
+  }
+}

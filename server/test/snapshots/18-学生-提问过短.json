@@ -1,0 +1,11 @@
+{
+  "status" : 400,
+  "body" : {
+    "ok" : false,
+    "error" : {
+      "code" : "validation",
+      "message" : "问题至少 4 个字，说得具体一点更容易命中"
+    },
+    "details" : { }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "status" : 200,
+  "body" : {
+    "ok" : true,
+    "data" : {
+      "id" : 2,
+      "code" : "WX-20261124-0002",
+      "user_id" : 2,
+      "user_name" : "林清和",
+      "question" : "辅修的学士学位证书什么时候发？需要单独申请吗？",
+      "category_id" : 10,
+      "category_name" : "毕业与学位",
+      "status" : "accepted",
+      "status_label" : "处理中",
+      "priority" : "normal",
+      "priority_label" : "普通",
+      "assignee_id" : 4,
+      "assignee_name" : "王老师",
+      "answer" : "",
+      "answer_at" : "",
+      "closed_at" : "",
+      "rating" : null,
+      "rating_comment" : "",
+      "kb_item_id" : 0,
+      "created_at" : "2026-10-25 10:12:00",
+      "updated_at" : "2026-10-29 09:00",
+      "waiting_hours" : 94.8,
+      "waiting_text" : "处理中，已等待 3.9 天",
+      "slow" : true
+    }
+  }
+}

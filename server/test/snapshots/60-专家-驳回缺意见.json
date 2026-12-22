@@ -1,0 +1,11 @@
+{
+  "status" : 400,
+  "body" : {
+    "ok" : false,
+    "error" : {
+      "code" : "validation",
+      "message" : "驳回时需要填写审核意见"
+    },
+    "details" : { }
+  }
+}

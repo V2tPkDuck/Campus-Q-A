@@ -1,0 +1,35 @@
+# ---- 构建产物 ----
+# app/campus-qa.jar 是 mvn package 的产物，不入库。
+# 需要"克隆即可运行"时放入交付包或本地 mvn package 生成。
+server/target/
+target/
+*.class
+app/*.jar
+
+# ---- 运行期数据（首次启动自动生成）----
+data/
+*.mv.db
+*.trace.db
+
+# ---- IDE 与工具 ----
+.idea/
+*.iml
+.vscode/
+.tools/
+.m2repo/
+
+# ---- 日志与系统临时文件 ----
+*.log
+.DS_Store
+Thumbs.db
+~$*
+
+# ---- 交付压缩包 ----
+*.zip
+
+# ---- 快照比对失败时才产生的"实际结果"，不入库 ----
+server/test/snapshots/*.actual.json
+.obsidian/
+
+# ---- 组内工作稿（重构建议、旧 Word 稿、内部计划），不提交 ----
+_internal/

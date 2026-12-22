@@ -1,0 +1,13 @@
+{
+  "status" : 409,
+  "body" : {
+    "ok" : false,
+    "error" : {
+      "code" : "conflict",
+      "message" : "条目已被他人修改，请刷新后重试"
+    },
+    "details" : {
+      "current_status" : "draft"
+    }
+  }
+}

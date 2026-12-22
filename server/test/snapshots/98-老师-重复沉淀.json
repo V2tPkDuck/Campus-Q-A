@@ -1,0 +1,13 @@
+{
+  "status" : 409,
+  "body" : {
+    "ok" : false,
+    "error" : {
+      "code" : "conflict",
+      "message" : "该工单已经沉淀过知识条目"
+    },
+    "details" : {
+      "current_status" : "closed"
+    }
+  }
+}

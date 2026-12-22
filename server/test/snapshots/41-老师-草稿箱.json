@@ -1,0 +1,38 @@
+{
+  "status" : 200,
+  "body" : {
+    "ok" : true,
+    "data" : {
+      "total" : 1,
+      "page" : 1,
+      "size" : 5,
+      "items" : [ {
+        "id" : 67,
+        "category_id" : 12,
+        "category_name" : "安全与心理支持",
+        "question" : "校外访客进校怎么预约？",
+        "answer" : "校外人员来校需通过“宁大访客”系统预约：关注“宁波大学保卫处”公众号→宁大访客→填写信息（带*为必填）→提交后由被访部门管理员审核→通过后生成临时电子通行证。一般需提前一天17:00前完成预约。校内举办大型活动时，另行按活动通知报备。",
+        "steps" : [ "1. 关注“宁波大学保卫处”公众号", "2. 进入“宁大访客”填写信息", "3. 联系被访部门管理员审核", "4. 出示电子通行证入校" ],
+        "dept" : "安全保卫部",
+        "channel" : "“宁波大学保卫处”公众号",
+        "basis" : "《关于启用校外人员来校网上预约系统（电子通行证）的通知》",
+        "tags" : [ "访客", "预约", "电子通行证", "入校" ],
+        "source_note" : "来源：保卫部《关于启用校外人员来校网上预约系统（电子通行证）的通知》 https://bwc.nbu.edu.cn/info/1123/1215.htm",
+        "status" : "draft",
+        "status_label" : "草稿",
+        "version" : 1,
+        "author_name" : "陈老师",
+        "reviewer_name" : "",
+        "review_note" : "",
+        "created_at" : "2026-09-21 12:49:00",
+        "updated_at" : "2026-10-22 14:17:00",
+        "published_at" : "",
+        "views" : 163,
+        "helpful" : 65,
+        "unhelpful" : 3,
+        "helpful_rate" : 95.6,
+        "bookmarked" : false
+      } ]
+    }
+  }
+}

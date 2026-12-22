@@ -1,0 +1,11 @@
+{
+  "status" : 400,
+  "body" : {
+    "ok" : false,
+    "error" : {
+      "code" : "validation",
+      "message" : "请输入账号和密码"
+    },
+    "details" : { }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "status" : 404,
+  "body" : {
+    "ok" : false,
+    "error" : {
+      "code" : "not_found",
+      "message" : "资源不存在"
+    },
+    "details" : { }
+  }
+}

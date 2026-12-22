@@ -1,0 +1,33 @@
+{
+  "status" : 200,
+  "body" : {
+    "ok" : true,
+    "data" : {
+      "id" : 69,
+      "category_id" : 11,
+      "category_name" : "校园服务与信息化",
+      "question" : "测试条目：校园邮箱怎么开通？",
+      "answer" : "新生邮箱一般随学号统一开通，首次登录需在邮件系统修改初始密码并绑定手机号；未开通的，携带学生证到信息中心服务窗口办理。具体域名与初始密码规则以信息中心通知为准。",
+      "steps" : [ "1. 访问学校邮件系统", "2. 用学号与初始密码登录", "3. 修改密码并绑定手机" ],
+      "dept" : "信息中心",
+      "channel" : "网上办事大厅",
+      "basis" : "信息中心邮箱服务说明",
+      "tags" : [ "邮箱", "开通", "密码" ],
+      "source_note" : "自动化测试数据",
+      "status" : "draft",
+      "status_label" : "草稿",
+      "version" : 2,
+      "author_name" : "王老师",
+      "reviewer_name" : "",
+      "review_note" : "",
+      "created_at" : "2026-10-29 09:00",
+      "updated_at" : "2026-10-29 09:00",
+      "published_at" : "",
+      "views" : 0,
+      "helpful" : 0,
+      "unhelpful" : 0,
+      "helpful_rate" : 0.0,
+      "bookmarked" : false
+    }
+  }
+}

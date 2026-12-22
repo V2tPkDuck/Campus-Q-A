@@ -1,0 +1,38 @@
+{
+  "status" : 200,
+  "body" : {
+    "ok" : true,
+    "data" : {
+      "total" : 1,
+      "page" : 1,
+      "size" : 5,
+      "items" : [ {
+        "id" : 68,
+        "category_id" : 5,
+        "category_name" : "宿舍与住宿",
+        "question" : "2024年寝室调整的时间是怎么安排的？",
+        "answer" : "（本条为历史版本，仅作留档）2024年个人申请调整的时间为6月25日至30日提交申请，6月26日至30日学院审批，6月26日至7月1日社区审核并反馈，7月1日后3日内到楼管处办理；阳明2023级专业分流统一调整在7月11日至12日搬迁。2025年起时间以当年通知为准。",
+        "steps" : [ "1. 6月下旬提交申请", "2. 学院审批", "3. 社区审核", "4. 3日内办理手续" ],
+        "dept" : "学生社区服务中心",
+        "channel" : "宁波大学公寓系统",
+        "basis" : "《关于做好2024年寝室调整工作的具体安排》",
+        "tags" : [ "寝室调整", "2024", "历史版本" ],
+        "source_note" : "来源：学生社区服务中心《关于做好2024年寝室调整工作的具体安排》 https://sgzx.nbu.edu.cn/info/1004/6891.htm （已归档，2025年后以新通知为准）",
+        "status" : "archived",
+        "status_label" : "已归档",
+        "version" : 3,
+        "author_name" : "陈老师",
+        "reviewer_name" : "",
+        "review_note" : "",
+        "created_at" : "2026-09-22 13:56:00",
+        "updated_at" : "2026-10-23 15:28:00",
+        "published_at" : "",
+        "views" : 200,
+        "helpful" : 92,
+        "unhelpful" : 6,
+        "helpful_rate" : 93.9,
+        "bookmarked" : false
+      } ]
+    }
+  }
+}

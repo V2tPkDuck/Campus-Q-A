@@ -1,0 +1,215 @@
+{
+  "status" : 200,
+  "body" : {
+    "ok" : true,
+    "data" : {
+      "items" : {
+        "pending_review" : 1,
+        "draft" : 3,
+        "published" : 66,
+        "archived" : 1
+      },
+      "tickets" : {
+        "pending" : 1,
+        "accepted" : 2,
+        "answered" : 0,
+        "closed" : 3,
+        "cancelled" : 1
+      },
+      "asks_7d" : 37,
+      "hits_7d" : 29,
+      "hit_rate_7d" : 78.4,
+      "risk_7d" : 4,
+      "today_asks" : 10,
+      "users" : 7,
+      "bookmarks" : 3,
+      "avg_rating" : 5.0,
+      "rated_count" : 2,
+      "avg_response_hours" : 60.3,
+      "slow_tickets" : 2,
+      "trend" : [ {
+        "date" : "2026-10-23",
+        "label" : "10/23",
+        "asks" : 3,
+        "hits" : 1
+      }, {
+        "date" : "2026-10-24",
+        "label" : "10/24",
+        "asks" : 4,
+        "hits" : 3
+      }, {
+        "date" : "2026-10-25",
+        "label" : "10/25",
+        "asks" : 4,
+        "hits" : 4
+      }, {
+        "date" : "2026-10-26",
+        "label" : "10/26",
+        "asks" : 5,
+        "hits" : 4
+      }, {
+        "date" : "2026-10-27",
+        "label" : "10/27",
+        "asks" : 6,
+        "hits" : 5
+      }, {
+        "date" : "2026-10-28",
+        "label" : "10/28",
+        "asks" : 5,
+        "hits" : 5
+      }, {
+        "date" : "2026-10-29",
+        "label" : "10/29",
+        "asks" : 10,
+        "hits" : 7
+      } ],
+      "categories" : [ {
+        "name" : "学籍与档案",
+        "total" : 4,
+        "published" : 4
+      }, {
+        "name" : "教务与选课",
+        "total" : 6,
+        "published" : 5
+      }, {
+        "name" : "考试与成绩",
+        "total" : 8,
+        "published" : 8
+      }, {
+        "name" : "奖助学金与资助",
+        "total" : 6,
+        "published" : 6
+      }, {
+        "name" : "宿舍与住宿",
+        "total" : 7,
+        "published" : 6
+      }, {
+        "name" : "图书馆与学习空间",
+        "total" : 8,
+        "published" : 7
+      }, {
+        "name" : "校园卡与缴费",
+        "total" : 5,
+        "published" : 5
+      }, {
+        "name" : "请假与考勤",
+        "total" : 3,
+        "published" : 3
+      }, {
+        "name" : "实习就业",
+        "total" : 4,
+        "published" : 4
+      }, {
+        "name" : "毕业与学位",
+        "total" : 5,
+        "published" : 5
+      }, {
+        "name" : "校园服务与信息化",
+        "total" : 8,
+        "published" : 7
+      }, {
+        "name" : "安全与心理支持",
+        "total" : 7,
+        "published" : 6
+      } ],
+      "top_items" : [ {
+        "id" : 5,
+        "question" : "转专业什么时候申请？需要什么条件？",
+        "views" : 210,
+        "asks" : 3
+      }, {
+        "id" : 56,
+        "question" : "校园网老是掉线怎么办？",
+        "views" : 276,
+        "asks" : 1
+      }, {
+        "id" : 13,
+        "question" : "对成绩有异议怎么复核？",
+        "views" : 245,
+        "asks" : 1
+      }, {
+        "id" : 34,
+        "question" : "图书馆座位和研修室怎么预约？",
+        "views" : 242,
+        "asks" : 1
+      }, {
+        "id" : 48,
+        "question" : "报到证丢了怎么补办？",
+        "views" : 240,
+        "asks" : 1
+      }, {
+        "id" : 55,
+        "question" : "上网密码忘了怎么重置？",
+        "views" : 239,
+        "asks" : 1
+      } ],
+      "ratings" : [ {
+        "star" : 5,
+        "count" : 2
+      }, {
+        "star" : 4,
+        "count" : 0
+      }, {
+        "star" : 3,
+        "count" : 0
+      }, {
+        "star" : 2,
+        "count" : 0
+      }, {
+        "star" : 1,
+        "count" : 0
+      } ],
+      "events" : [ {
+        "at" : "2026-10-29 09:00",
+        "actor" : "王老师",
+        "action" : "ticket.closed",
+        "detail" : "关闭工单"
+      }, {
+        "at" : "2026-10-29 09:00",
+        "actor" : "王老师",
+        "action" : "ticket.accepted",
+        "detail" : "受理工单"
+      }, {
+        "at" : "2026-10-29 09:00",
+        "actor" : "张小满",
+        "action" : "ticket.cancel",
+        "detail" : ""
+      }, {
+        "at" : "2026-10-29 09:00",
+        "actor" : "张小满",
+        "action" : "ticket.create",
+        "detail" : "测试工单：校园卡补办进度怎么查？"
+      }, {
+        "at" : "2026-10-29 09:00",
+        "actor" : "王老师",
+        "action" : "ticket.to_kb",
+        "detail" : "来源工单 WX-20261029-0001"
+      }, {
+        "at" : "2026-10-29 09:00",
+        "actor" : "张小满",
+        "action" : "ticket.rate",
+        "detail" : "5 星"
+      }, {
+        "at" : "2026-10-29 09:00",
+        "actor" : "陈老师",
+        "action" : "ticket.answered",
+        "detail" : "答复工单"
+      }, {
+        "at" : "2026-10-29 09:00",
+        "actor" : "王老师",
+        "action" : "ticket.accepted",
+        "detail" : "受理工单"
+      }, {
+        "at" : "2026-10-29 09:00",
+        "actor" : "张小满",
+        "action" : "ticket.create",
+        "detail" : "测试工单：图书馆研修室空调太冷，能否调高温度？"
+      }, {
+        "at" : "2026-10-29 09:00",
+        "actor" : "赵老师",
+        "action" : "kb.review.approve",
+        "detail" : "意见：由另一位专家交叉审核通过"
+      } ]
+    }
+  }
+}
