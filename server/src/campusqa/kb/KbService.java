@@ -268,7 +268,9 @@ public final class KbService {
 
     public static Map<String, Object> toggleBookmark(Row user, long id) {
         Row item = Db.one("SELECT id, status FROM kb_items WHERE id = ?", id);
-        if (item == null) throw BusinessException.notFound("知识条目不存在");
+        if (item == null || !"published".equals(item.s("status"))) {
+            throw BusinessException.notFound("知识条目不存在");
+        }
         Row exists = Db.one("SELECT 1 AS x FROM bookmarks WHERE user_id = ? AND item_id = ?", user.l("id"), id);
         if (exists == null) {
             Db.exec("INSERT INTO bookmarks(user_id,item_id,created_at) VALUES(?,?,?)", user.l("id"), id, Config.now());

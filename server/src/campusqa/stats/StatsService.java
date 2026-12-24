@@ -36,7 +36,10 @@ public final class StatsService {
         long risk7 = Db.count("SELECT COUNT(*) AS n FROM asks WHERE created_at >= ? AND risk_tag <> ''", since);
         long todayAsks = Db.count("SELECT COUNT(*) AS n FROM asks WHERE substr(created_at,1,10) = ?", Config.localDate().format(DAY));
         long users = Db.count("SELECT COUNT(*) AS n FROM users");
-        long bookmarks = Db.count("SELECT COUNT(*) AS n FROM bookmarks");
+        long bookmarks = Db.count("""
+                SELECT COUNT(*) AS n FROM bookmarks b
+                JOIN kb_items i ON i.id = b.item_id
+                WHERE i.status = 'published'""");
 
         Map<String, Object> items = KbService.counts();
         Map<String, Object> tickets = TicketService.counts();
