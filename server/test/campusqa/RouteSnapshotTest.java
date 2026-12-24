@@ -324,6 +324,9 @@ class RouteSnapshotTest {
         getAs(staff, "120-老师-未知接口", "/not-a-real-route");
         postAs(staff, "121-老师-登出", "/logout", null);
 
+        // 补充：useful=false 回归快照放在末尾，避免影响既有快照的数据状态
+        postAs(student, "122-学生-反馈没用", "/ask/feedback", "{\"ask_id\":" + askId + ",\"useful\":false}");
+
         // 防止"录了基线却读错列"的静默错误：抽查关键字段
         assertThat(textOf(export)).contains("编号,分类,问题,状态");
         assertThat(textOf(missed)).contains("提问人");
