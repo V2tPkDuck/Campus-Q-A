@@ -164,7 +164,7 @@ class WorkflowIntegrationTest {
         long unhelpfulAfterUseful = num(fb.data().get("unhelpful"));
 
         TestHttp.Resp logs = student.get("/api/ask/logs?limit=20");
-        check("我的提问列表非空", logs.dataList().size() >= 2);
+        check("我的提问列表能看到超过 10 条", logs.dataList().size() > 10);
 
         TestHttp.Resp summary = student.get("/api/ask/summary");
         check("提问汇总有命中率", summary.status() == 200 && dbl(summary.data().get("hit_rate")) > 0);
