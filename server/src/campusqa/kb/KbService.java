@@ -161,13 +161,13 @@ public final class KbService {
             Row cur = Db.one(c, "SELECT status FROM kb_items WHERE id = ?", id);
             if (cur == null) throw BusinessException.notFound("知识条目不存在");
             String st = cur.s("status");
-            if (!"draft".equals(st) && !"pending_review".equals(st)) {
-                throw BusinessException.conflict("已发布或已归档的条目不能直接修改，请先归档再恢复为草稿", st);
+            if ("archived".equals(st)) {
+                throw BusinessException.conflict("已归档的条目不能直接修改，请先恢复为草稿", st);
             }
             int n = Db.exec(c, """
                     UPDATE kb_items SET category_id=?, question=?, answer=?, steps=?, dept=?, channel=?, basis=?,
                       tags=?, source_note=?, version=version+1, updated_at=?
-                    WHERE id=? AND version=? AND status IN ('draft','pending_review')""",
+                    WHERE id=? AND version=?""",
                     f.categoryId, f.question, f.answer, f.steps, f.dept, f.channel, f.basis, f.tags, f.source,
                     Config.now(), id, version);
             if (n == 0) {
