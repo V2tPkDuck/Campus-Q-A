@@ -95,7 +95,7 @@ public final class QaService {
         long itemId = ask.l("matched_item_id");
         if (itemId == 0) throw BusinessException.bad("这条提问没有命中知识条目，无法评价");
         Db.exec("UPDATE kb_items SET helpful = helpful + ?, unhelpful = unhelpful + ? WHERE id = ?",
-                1, useful ? 0 : 1, itemId);
+                useful ? 1 : 0, useful ? 0 : 1, itemId);
         Row item = Db.one("SELECT helpful, unhelpful FROM kb_items WHERE id = ?", itemId);
         Audit.log(user, "qa.feedback", "kb_item", itemId, useful ? "有用" : "没用");
         return Json.obj("helpful", item == null ? 0 : item.l("helpful"),

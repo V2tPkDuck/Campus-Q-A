@@ -160,6 +160,8 @@ class WorkflowIntegrationTest {
 
         TestHttp.Resp fb = student.post("/api/ask/feedback", "{\"ask_id\":" + askId + ",\"useful\":true}");
         check("反馈有用记录成功", fb.status() == 200 && num(fb.data().get("helpful")) >= 1);
+        long helpfulAfterUseful = num(fb.data().get("helpful"));
+        long unhelpfulAfterUseful = num(fb.data().get("unhelpful"));
 
         TestHttp.Resp logs = student.get("/api/ask/logs?limit=20");
         check("我的提问列表非空", logs.dataList().size() >= 2);
@@ -169,6 +171,11 @@ class WorkflowIntegrationTest {
 
         TestHttp.Resp hot = student.get("/api/faq/hot?limit=6");
         check("热门问题最多 6 条", hot.dataList().size() <= 6 && !hot.dataList().isEmpty());
+
+        TestHttp.Resp fbUseless = student.post("/api/ask/feedback", "{\"ask_id\":" + askId + ",\"useful\":false}");
+        check("反馈没用只增加 unhelpful", fbUseless.status() == 200
+                && num(fbUseless.data().get("helpful")) == helpfulAfterUseful
+                && num(fbUseless.data().get("unhelpful")) == unhelpfulAfterUseful + 1);
     }
 
     // ------------------------------------------------------------ [4] 高风险兜底
