@@ -132,7 +132,10 @@ public final class QaService {
         long total = Db.count("SELECT COUNT(*) AS n FROM asks WHERE user_id = ?", user.l("id"));
         long hits = Db.count("SELECT COUNT(*) AS n FROM asks WHERE user_id = ? AND hit = 1", user.l("id"));
         long tickets = Db.count("SELECT COUNT(*) AS n FROM tickets WHERE user_id = ?", user.l("id"));
-        long bookmarks = Db.count("SELECT COUNT(*) AS n FROM bookmarks WHERE user_id = ?", user.l("id"));
+        long bookmarks = Db.count("""
+                SELECT COUNT(*) AS n FROM bookmarks b
+                JOIN kb_items i ON i.id = b.item_id
+                WHERE b.user_id = ? AND i.status = 'published'""", user.l("id"));
         return Json.obj("asks", total, "hits", hits,
                 "hit_rate", total == 0 ? 0 : Math.round(hits * 1000.0 / total) / 10.0,
                 "tickets", tickets, "bookmarks", bookmarks);

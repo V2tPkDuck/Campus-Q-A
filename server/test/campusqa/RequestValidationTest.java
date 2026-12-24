@@ -14,6 +14,7 @@ import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilde
 import java.nio.charset.StandardCharsets;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
@@ -148,6 +149,33 @@ class RequestValidationTest {
                 400, "validation", "缺少 version");
         // CSV 导出：学生越权（角色校验在服务层，提示与知识库维护权限一致）
         expect(asGet("20230001", "/api/kb/export.csv"), 403, "forbidden", "只有业务老师或审核专家可以维护知识库");
+
+        // 收藏：草稿、待审核、已归档条目返回 404，与详情接口一致
+        expect(asPost("20230001", "/api/kb/items/8/bookmark", null), 404, "not_found", "知识条目不存在");
+        expect(asPost("20230001", "/api/kb/items/67/bookmark", null), 404, "not_found", "知识条目不存在");
+        expect(asPost("20230001", "/api/kb/items/68/bookmark", null), 404, "not_found", "知识条目不存在");
+
+        // 已发布条目收藏/取消正常；收藏列表与汇总/运行数据口径一致（20230003 无种子收藏）
+        assertEquals(0, asGet("20230003", "/api/ask/summary").body().path("data").path("bookmarks").asInt());
+        Result bm = asPost("20230003", "/api/kb/items/33/bookmark", null);
+        assertEquals(200, bm.status());
+        assertTrue(bm.body().path("data").path("bookmarked").asBoolean());
+        assertEquals(1, asGet("20230003", "/api/ask/summary").body().path("data").path("bookmarks").asInt());
+        assertEquals(1, asGet("20230003", "/api/bookmarks").body().path("data").size());
+
+        Result unbm = asPost("20230003", "/api/kb/items/33/bookmark", null);
+        assertEquals(200, unbm.status());
+        assertFalse(unbm.body().path("data").path("bookmarked").asBoolean());
+        assertEquals(0, asGet("20230003", "/api/ask/summary").body().path("data").path("bookmarks").asInt());
+        assertEquals(0, asGet("20230003", "/api/bookmarks").body().path("data").size());
+
+        // 已发布条目被收藏后归档：不再出现在收藏列表，也不计入汇总与运行数据
+        assertEquals(200, asPost("20230003", "/api/kb/items/33/bookmark", null).status());
+        Result archived = asPost("jwc01", "/api/kb/items/33/archive", "{\"version\":1}");
+        assertEquals(200, archived.status());
+        assertEquals(0, asGet("20230003", "/api/bookmarks").body().path("data").size());
+        assertEquals(0, asGet("20230003", "/api/ask/summary").body().path("data").path("bookmarks").asInt());
+        assertEquals(3, asGet("jwc01", "/api/stats/overview").body().path("data").path("bookmarks").asInt());
     }
 
     // ------------------------------------------------------------ 工单参数与状态冲突
