@@ -108,7 +108,7 @@ public final class QaService {
                 FROM asks a
                 LEFT JOIN kb_items k ON k.id = a.matched_item_id
                 LEFT JOIN tickets t ON t.id = a.ticket_id
-                WHERE a.user_id = ? ORDER BY a.id DESC LIMIT ?""", user.l("id"), Math.min(Math.max(limit, 1), 10));
+                WHERE a.user_id = ? ORDER BY a.id DESC LIMIT ?""", user.l("id"), Math.min(Math.max(limit, 1), 100));
         List<Object> out = new ArrayList<>();
         for (Row r : rows) {
             Map<String, Object> m = new LinkedHashMap<>();
