@@ -95,7 +95,7 @@ public final class QaService {
         long itemId = ask.l("matched_item_id");
         if (itemId == 0) throw BusinessException.bad("这条提问没有命中知识条目，无法评价");
         Db.exec("UPDATE kb_items SET helpful = helpful + ?, unhelpful = unhelpful + ? WHERE id = ?",
-                useful ? 1 : 0, useful ? 0 : 1, itemId);
+                1, useful ? 0 : 1, itemId);
         Row item = Db.one("SELECT helpful, unhelpful FROM kb_items WHERE id = ?", itemId);
         Audit.log(user, "qa.feedback", "kb_item", itemId, useful ? "有用" : "没用");
         return Json.obj("helpful", item == null ? 0 : item.l("helpful"),
@@ -108,7 +108,7 @@ public final class QaService {
                 FROM asks a
                 LEFT JOIN kb_items k ON k.id = a.matched_item_id
                 LEFT JOIN tickets t ON t.id = a.ticket_id
-                WHERE a.user_id = ? ORDER BY a.id DESC LIMIT ?""", user.l("id"), Math.min(Math.max(limit, 1), 100));
+                WHERE a.user_id = ? ORDER BY a.id DESC LIMIT ?""", user.l("id"), Math.min(Math.max(limit, 1), 10));
         List<Object> out = new ArrayList<>();
         for (Row r : rows) {
             Map<String, Object> m = new LinkedHashMap<>();

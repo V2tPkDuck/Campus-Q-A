@@ -77,7 +77,7 @@ public final class KbService {
         long total = Db.count("SELECT COUNT(*) AS n FROM kb_items i" + cond, args.toArray());
 
         int p = Math.max(1, page);
-        int s = Math.max(1, Math.min(size, 100));
+        int s = Math.max(1, Math.min(size, 20));
         List<Object> qArgs = new ArrayList<>();
         qArgs.add(user == null ? 0L : user.l("id"));
         qArgs.addAll(args);
@@ -161,13 +161,13 @@ public final class KbService {
             Row cur = Db.one(c, "SELECT status FROM kb_items WHERE id = ?", id);
             if (cur == null) throw BusinessException.notFound("知识条目不存在");
             String st = cur.s("status");
-            if (!"draft".equals(st) && !"pending_review".equals(st)) {
-                throw BusinessException.conflict("已发布或已归档的条目不能直接修改，请先归档再恢复为草稿", st);
+            if ("archived".equals(st)) {
+                throw BusinessException.conflict("已归档的条目不能直接修改，请先恢复为草稿", st);
             }
             int n = Db.exec(c, """
                     UPDATE kb_items SET category_id=?, question=?, answer=?, steps=?, dept=?, channel=?, basis=?,
                       tags=?, source_note=?, version=version+1, updated_at=?
-                    WHERE id=? AND version=? AND status IN ('draft','pending_review')""",
+                    WHERE id=? AND version=?""",
                     f.categoryId, f.question, f.answer, f.steps, f.dept, f.channel, f.basis, f.tags, f.source,
                     Config.now(), id, version);
             if (n == 0) {
@@ -196,7 +196,7 @@ public final class KbService {
         Db.tx(c -> {
             Row item = Db.one(c, "SELECT * FROM kb_items WHERE id = ?", id);
             if (item == null) throw BusinessException.notFound("知识条目不存在");
-            if (item.l("author_id") == user.l("id")) throw BusinessException.crossReview();
+            if (item.l("author_id") == user.l("id") && "approve".equals(action)) throw BusinessException.crossReview();
             if (!"pending_review".equals(item.s("status"))) {
                 throw BusinessException.conflict("只有待审核条目可以审核", item.s("status"));
             }
@@ -268,7 +268,7 @@ public final class KbService {
 
     public static Map<String, Object> toggleBookmark(Row user, long id) {
         Row item = Db.one("SELECT id, status FROM kb_items WHERE id = ?", id);
-        if (item == null || (!"published".equals(item.s("status")))) throw BusinessException.notFound("知识条目不存在");
+        if (item == null) throw BusinessException.notFound("知识条目不存在");
         Row exists = Db.one("SELECT 1 AS x FROM bookmarks WHERE user_id = ? AND item_id = ?", user.l("id"), id);
         if (exists == null) {
             Db.exec("INSERT INTO bookmarks(user_id,item_id,created_at) VALUES(?,?,?)", user.l("id"), id, Config.now());

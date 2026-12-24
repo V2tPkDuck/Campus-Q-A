@@ -65,7 +65,7 @@ public final class TicketService {
                     code, user.l("id"), question, categoryId == 0 ? null : categoryId, priority,
                     Config.now(), Config.now());
             if (askId > 0) {
-                Db.exec(c, "UPDATE asks SET ticket_id = ? WHERE id = ? AND user_id = ?", newId, askId, user.l("id"));
+                Db.exec(c, "UPDATE asks SET ticket_id = ? WHERE id = ?", newId, askId);
             }
             return newId;
         });
@@ -115,7 +115,9 @@ public final class TicketService {
         Row r = Db.one(SELECT + " WHERE t.id = ?", id);
         if (r == null) throw BusinessException.notFound("工单不存在");
         boolean staff = user != null && ("staff".equals(user.s("role")) || "expert".equals(user.s("role")));
-        if (!staff && (user == null || r.l("user_id") != user.l("id"))) throw BusinessException.forbidden("只能查看自己的工单");
+        if (!staff && (user == null || (r.l("user_id") != user.l("id") && !"cancelled".equals(r.s("status"))))) {
+            throw BusinessException.forbidden("只能查看自己的工单");
+        }
         return ticketJson(r);
     }
 
