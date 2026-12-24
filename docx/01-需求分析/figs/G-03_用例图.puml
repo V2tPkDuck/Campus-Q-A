@@ -1,0 +1,36 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName "Microsoft YaHei"
+left to right direction
+actor "学生" as Student
+actor "业务老师" as Staff
+actor "审核专家" as Expert
+rectangle "宁事通 · 校园事务问答系统" {
+  usecase "登录与会话" as Login
+  usecase "UC-01 命中口径" as UC01
+  usecase "UC-02 未命中转工单" as UC02
+  usecase "UC-03 高风险兜底" as UC03
+  usecase "UC-04 工单闭环" as UC04
+  usecase "UC-05 知识全生命周期" as UC05
+  usecase "UC-06 交叉审核" as UC06
+  usecase "UC-07 运行数据与导出" as UC07
+  usecase "UC-08 我的提问与反馈" as UC08
+  usecase "知识浏览与收藏" as Browse
+}
+Student --> Login
+Student --> UC01
+Student --> UC02
+Student --> UC03
+Student --> UC04
+Student --> UC08
+Student --> Browse
+Staff --> Login
+Staff --> UC04
+Staff --> UC05
+Staff --> UC07
+Expert --> Login
+Expert --> UC05
+Expert --> UC06
+Expert --> UC07
+@enduml

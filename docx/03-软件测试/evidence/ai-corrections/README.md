@@ -50,7 +50,7 @@
 | 错在哪 | AI 辅助生成临时 GitHub Actions 工作流时，Python 多行字符串在 YAML 块标量中缩进不足，工作流未按预期执行，`main` 仍停留在旧提交 |
 | 怎么发现 | 人工核验 GitHub `main` 提交记录与 `docx/` 目录，发现未产生预期提交；没有把“已提交 workflow”误报为“已更新” |
 | 怎么修 | 把变换逻辑拆为独立 `.github/apply_restructure.py` + 精简 workflow；脚本校验 20 份 Markdown SHA256 后重建单一 `refactor` 提交并强推；临时脚本/workflow 从最终树移除 |
-| 如何回归 | `main` 历史显示单一 `refactor` 提交（`8f569c6eef76c48503622a9d508b4c924c12c026`）；`.github/workflows/` 仅保留 `ci.yml`；`docx/` 四文件夹结构核验通过 |
+| 如何回归 | `main` 历史显示单一 `refactor` 提交；`.github/workflows/` 仅保留 `ci.yml`；`docx/` 四文件夹结构核验通过 |
 | 证据 | GitHub 提交记录；`../../基线索引.md` §1、§3；`../../04-过程协作/过程记录.md` §2 第 7 项 |
 
 ## 复核结论
