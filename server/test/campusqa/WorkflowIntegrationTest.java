@@ -321,6 +321,14 @@ class WorkflowIntegrationTest {
         check("审核自己的条目被拒绝", self.status() == 403);
         eq("交叉审核错误码", "cross_review_required", self.errCode());
 
+        TestHttp.Resp selfReject = expert1.post("/api/kb/items/" + id + "/review",
+                "{\"version\":2,\"action\":\"reject\",\"note\":\"自审驳回\"}");
+        check("审核专家不能驳回自己创建的条目", selfReject.status() == 403);
+        eq("自审驳回错误码", "cross_review_required", selfReject.errCode());
+        TestHttp.Resp pending = expert2.get("/api/kb/items/" + id);
+        eq("自审被拒后条目仍为待审核", "pending_review", pending.data().get("status"));
+        eq("自审被拒后版本不变", "2", pending.data().get("version"));
+
         TestHttp.Resp other = expert2.post("/api/kb/items/" + id + "/review",
                 "{\"version\":2,\"action\":\"approve\",\"note\":\"由另一位专家交叉审核通过\"}");
         eq("另一位专家可审核通过", "published", other.data().get("status"));

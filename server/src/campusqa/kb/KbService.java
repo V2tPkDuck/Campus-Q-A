@@ -196,7 +196,7 @@ public final class KbService {
         Db.tx(c -> {
             Row item = Db.one(c, "SELECT * FROM kb_items WHERE id = ?", id);
             if (item == null) throw BusinessException.notFound("知识条目不存在");
-            if (item.l("author_id") == user.l("id") && "approve".equals(action)) throw BusinessException.crossReview();
+            if (item.l("author_id") == user.l("id")) throw BusinessException.crossReview();
             if (!"pending_review".equals(item.s("status"))) {
                 throw BusinessException.conflict("只有待审核条目可以审核", item.s("status"));
             }
