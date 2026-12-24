@@ -218,6 +218,11 @@ class WorkflowIntegrationTest {
 
         TestHttp.Resp staffKb = staff.get("/api/kb/items?status=draft&page=1&size=10");
         check("业务老师可以看草稿", staffKb.status() == 200 && num(staffKb.data().get("total")) >= 1);
+
+        TestHttp.Resp fullKb = staff.get("/api/kb/items?status=all&page=1&size=100");
+        check("知识库 size=100 返回完整列表", fullKb.status() == 200
+                && num(fullKb.data().get("size")) == 100
+                && list(fullKb.data().get("items")).size() == num(fullKb.data().get("total")));
     }
 
     // ------------------------------------------------------------ [6] 知识条目生命周期

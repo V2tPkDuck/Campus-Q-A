@@ -77,7 +77,7 @@ public final class KbService {
         long total = Db.count("SELECT COUNT(*) AS n FROM kb_items i" + cond, args.toArray());
 
         int p = Math.max(1, page);
-        int s = Math.max(1, Math.min(size, 20));
+        int s = Math.max(1, Math.min(size, 100));
         List<Object> qArgs = new ArrayList<>();
         qArgs.add(user == null ? 0L : user.l("id"));
         qArgs.addAll(args);
