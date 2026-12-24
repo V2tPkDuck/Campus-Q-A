@@ -4,7 +4,7 @@
     "ok" : false,
     "error" : {
       "code" : "duplicate",
-      "message" : "知识库里已经有同样的问题（编号 69）"
+      "message" : "知识库里已经有同样的问题（编号 81）"
     },
     "details" : { }
   }

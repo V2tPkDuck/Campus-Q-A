@@ -4,7 +4,7 @@
     "ok" : false,
     "error" : {
       "code" : "validation",
-      "message" : "答复至少 10 个字，请给出可执行的下一步"
+      "message" : "答复至少 2 个字，请给出可执行的下一步"
     },
     "details" : { }
   }

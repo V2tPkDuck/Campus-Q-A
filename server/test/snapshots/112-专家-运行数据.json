@@ -4,10 +4,10 @@
     "ok" : true,
     "data" : {
       "items" : {
-        "pending_review" : 1,
-        "draft" : 3,
-        "published" : 66,
-        "archived" : 1
+        "pending_review" : 3,
+        "draft" : 5,
+        "published" : 72,
+        "archived" : 3
       },
       "tickets" : {
         "pending" : 1,
@@ -65,47 +65,47 @@
       } ],
       "categories" : [ {
         "name" : "学籍与档案",
-        "total" : 4,
-        "published" : 4
-      }, {
-        "name" : "教务与选课",
         "total" : 6,
         "published" : 5
       }, {
-        "name" : "考试与成绩",
+        "name" : "教务与选课",
         "total" : 8,
-        "published" : 8
+        "published" : 6
+      }, {
+        "name" : "考试与成绩",
+        "total" : 9,
+        "published" : 9
       }, {
         "name" : "奖助学金与资助",
         "total" : 6,
         "published" : 6
       }, {
         "name" : "宿舍与住宿",
-        "total" : 7,
+        "total" : 8,
         "published" : 6
       }, {
         "name" : "图书馆与学习空间",
-        "total" : 8,
-        "published" : 7
+        "total" : 9,
+        "published" : 8
       }, {
         "name" : "校园卡与缴费",
-        "total" : 5,
+        "total" : 6,
         "published" : 5
       }, {
         "name" : "请假与考勤",
-        "total" : 3,
-        "published" : 3
-      }, {
-        "name" : "实习就业",
         "total" : 4,
         "published" : 4
       }, {
-        "name" : "毕业与学位",
+        "name" : "实习就业",
         "total" : 5,
         "published" : 5
       }, {
+        "name" : "毕业与学位",
+        "total" : 6,
+        "published" : 5
+      }, {
         "name" : "校园服务与信息化",
-        "total" : 8,
+        "total" : 9,
         "published" : 7
       }, {
         "name" : "安全与心理支持",

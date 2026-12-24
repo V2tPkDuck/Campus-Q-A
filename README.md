@@ -44,7 +44,7 @@ cd /d <仓库路径>\server
 mvn -B -ntp spring-boot:run
 ```
 
-源码启动默认打开 `http://localhost:8088`。也可以双击项目根目录的 `启动系统.cmd`（需先把 jar 放进 `app/`，见第 4 节）。首次启动会在 `server/data/campus-qa.mv.db` 创建 H2 文件库，初始化 68 条知识、12 个分类、7 个演示账号和 5 张演示工单。
+源码启动默认打开 `http://localhost:8088`。也可以双击项目根目录的 `启动系统.cmd`（需先把 jar 放进 `app/`，见第 4 节）。首次启动会在 `server/data/campus-qa.mv.db` 创建 H2 文件库，初始化 80 条知识（68 条基础数据 + 12 条演示样例）、12 个分类、7 个演示账号和 5 张演示工单。
 
 ### 3. 演示账号
 

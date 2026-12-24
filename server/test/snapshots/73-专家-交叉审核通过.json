@@ -3,7 +3,7 @@
   "body" : {
     "ok" : true,
     "data" : {
-      "id" : 70,
+      "id" : 82,
       "category_id" : 6,
       "category_name" : "图书馆与学习空间",
       "question" : "测试条目：研修室可以通宵使用吗？",

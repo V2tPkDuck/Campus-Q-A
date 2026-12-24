@@ -4,7 +4,7 @@
     "ok" : false,
     "error" : {
       "code" : "validation",
-      "message" : "问题至少 6 个字"
+      "message" : "问题至少 2 个字"
     },
     "details" : { }
   }

@@ -7,19 +7,19 @@
       "name" : "学籍与档案",
       "slug" : "xueji",
       "description" : "学籍异动、证明开具、档案转递",
-      "count" : 4
+      "count" : 5
     }, {
       "id" : 2,
       "name" : "教务与选课",
       "slug" : "jiaowu",
       "description" : "选课退课、转专业、培养方案",
-      "count" : 5
+      "count" : 6
     }, {
       "id" : 3,
       "name" : "考试与成绩",
       "slug" : "kaoshi",
       "description" : "缓考补考、成绩复核、重修",
-      "count" : 8
+      "count" : 9
     }, {
       "id" : 4,
       "name" : "奖助学金与资助",
@@ -37,7 +37,7 @@
       "name" : "图书馆与学习空间",
       "slug" : "tushuguan",
       "description" : "借阅、续借、座位与研修室",
-      "count" : 6
+      "count" : 7
     }, {
       "id" : 7,
       "name" : "校园卡与缴费",
@@ -49,13 +49,13 @@
       "name" : "请假与考勤",
       "slug" : "qingjia",
       "description" : "请假审批、课堂考勤、旷课处理",
-      "count" : 3
+      "count" : 4
     }, {
       "id" : 9,
       "name" : "实习就业",
       "slug" : "jiuye",
       "description" : "三方协议、解约、就业方案与档案",
-      "count" : 4
+      "count" : 5
     }, {
       "id" : 10,
       "name" : "毕业与学位",

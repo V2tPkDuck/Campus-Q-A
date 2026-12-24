@@ -154,7 +154,7 @@ class WorkflowIntegrationTest {
         check("未命中给出相近建议", list(miss.data().get("suggestions")).size() <= 5);
         check("未命中置信度低于阈值", dbl(miss.data().get("confidence")) < 45);
 
-        TestHttp.Resp shortQ = student.post("/api/ask", "{\"question\":\"转专\"}");
+        TestHttp.Resp shortQ = student.post("/api/ask", "{\"question\":\"转\"}");
         check("过短问题返回 400", shortQ.status() == 400);
         eq("过短问题错误码", "validation", shortQ.errCode());
 
@@ -213,7 +213,7 @@ class WorkflowIntegrationTest {
         boolean allPublished = list(items.data().get("items")).stream()
                 .allMatch(o -> "published".equals(map(o).get("status")));
         check("学生只能看到已发布条目", allPublished);
-        check("学生看列表拿到 65 条已发布", num(items.data().get("total")) == 65);
+        check("学生看列表拿到 71 条已发布", num(items.data().get("total")) == 71);
 
         TestHttp.Resp create = student.post("/api/kb/items", """
                 {"category_id":1,"question":"学生能自己新建知识条目吗？","answer":"这是权限测试用的答复，正常情况学生不应有新建权限，因此该请求应被拒绝。","steps":"","dept":"","channel":"","basis":"","tags":"","source_note":""}""");

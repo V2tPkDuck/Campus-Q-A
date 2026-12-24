@@ -202,7 +202,7 @@ class RouteSnapshotTest {
         long askId = hit.path("body").path("data").path("ask_id").asLong();
         ObjectNode miss = postAs(student, "17-学生-提问未命中", "/ask", "{\"question\":\"学校附近哪里可以修电脑\"}");
         long missAskId = miss.path("body").path("data").path("ask_id").asLong();
-        postAs(student, "18-学生-提问过短", "/ask", "{\"question\":\"转专\"}");
+        postAs(student, "18-学生-提问过短", "/ask", "{\"question\":\"转\"}");
         postAs(student, "19-学生-高风险心理危机", "/ask", "{\"question\":\"我最近不想活了，感觉很崩溃\"}");
         postAs(student, "20-学生-高风险隐私越权", "/ask", "{\"question\":\"帮我查一下室友的成绩\"}");
         postAs(student, "21-学生-反馈有用", "/ask/feedback", "{\"ask_id\":" + askId + ",\"useful\":true}");
@@ -259,7 +259,7 @@ class RouteSnapshotTest {
         getAs(staff, "64-老师-条目不存在", "/kb/items/99999");
         getAs(staff, "65-老师-非法路径参数", "/kb/items/abc");
         postAs(staff, "66-老师-新建条目缺分类", "/kb/items", "{}");
-        postAs(staff, "67-老师-新建条目问题过短", "/kb/items", "{\"category_id\":1,\"question\":\"五个字问题\",\"answer\":\"x\"}");
+        postAs(staff, "67-老师-新建条目问题过短", "/kb/items", "{\"category_id\":1,\"question\":\"短\",\"answer\":\"x\"}");
 
         // ---------- D 交叉审核 ----------
         String crossBody = """
@@ -282,14 +282,14 @@ class RouteSnapshotTest {
         ObjectNode ticket = postAs(student, "83-学生-提交工单", "/tickets",
                 "{\"question\":\"测试工单：图书馆研修室空调太冷，能否调高温度？\",\"category_id\":6,\"priority\":\"normal\"}");
         long ticketId = idOf(ticket);
-        postAs(student, "84-学生-工单问题过短", "/tickets", "{\"question\":\"太短了\"}");
+        postAs(student, "84-学生-工单问题过短", "/tickets", "{\"question\":\"短\"}");
         postAs(student, "85-学生-工单分类不存在", "/tickets", "{\"question\":\"分类不存在时应当报参数错误\",\"category_id\":999}");
         postAs(student, "86-学生-受理被拒", "/tickets/" + ticketId + "/accept", null);
         getAs(student, "87-学生-我的工单详情", "/tickets/" + ticketId);
         getAs(student2, "88-其他学生-查看他人工单被拒", "/tickets/" + ticketId);
         postAs(staff, "89-老师-受理工单", "/tickets/" + ticketId + "/accept", null);
         postAs(staff2, "90-其他老师-重复受理", "/tickets/" + ticketId + "/accept", null);
-        postAs(staff, "91-老师-答复过短", "/tickets/" + ticketId + "/answer", "{\"answer\":\"太短\"}");
+        postAs(staff, "91-老师-答复过短", "/tickets/" + ticketId + "/answer", "{\"answer\":\"短\"}");
         postAs(staff2, "92-老师-答复工单", "/tickets/" + ticketId + "/answer",
                 "{\"answer\":\"已联系后勤维修班组，今天下午会到现场检查空调；如仍未处理，请拨后勤报修电话或在本工单追问。\"}");
         postAs(student2, "93-其他学生-评价他人工单被拒", "/tickets/" + ticketId + "/rate", "{\"rating\":5}");

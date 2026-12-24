@@ -335,11 +335,11 @@ public final class KbService {
         if (Db.one("SELECT id FROM categories WHERE id = ?", categoryId) == null) throw BusinessException.bad("分类不存在");
 
         String question = str(body.get("question"));
-        if (question.length() < 6) throw BusinessException.bad("问题至少 6 个字");
+        if (question.length() < 2) throw BusinessException.bad("问题至少 2 个字");
         if (question.length() > 120) throw BusinessException.bad("问题不能超过 120 个字");
 
         String answer = str(body.get("answer"));
-        if (answer.length() < 30) throw BusinessException.bad("答复至少 30 个字，请写清楚条件和办理方式");
+        if (answer.length() < 2) throw BusinessException.bad("答复至少 2 个字，请写清楚条件和办理方式");
         if (answer.length() > 2000) throw BusinessException.bad("答复不能超过 2000 个字");
 
         Row dup = Db.one("SELECT id FROM kb_items WHERE question = ? AND id <> ?", question, excludeId);

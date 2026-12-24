@@ -55,7 +55,7 @@ public class SeedData implements ApplicationRunner {
         seedIfEmpty();
     }
 
-    /** 库为空才播种；返回是否真的播种了。 */
+    /** 库为空才播种基础数据；每次启动都会按问题文本补齐缺失的额外示例，已有记录不重复插入。 */
     public static boolean seedIfEmpty() {
         boolean seeded = Db.tx(c -> {
             long n = Db.count(c, "SELECT COUNT(*) AS n FROM users");
@@ -67,7 +67,11 @@ public class SeedData implements ApplicationRunner {
             restartSequence("users", USERS.length + 1);
             restartSequence("categories", CATEGORIES.length + 1);
             restartSequence("tickets", 6);
-            log.info("演示数据已导入：{} 条知识、{} 个用户、{} 个工单", SeedItems.ALL.size(), USERS.length, 5);
+        }
+        int added = ensureExamples();
+        if (seeded || added > 0) {
+            log.info("演示数据就绪：基础知识 {} 条、额外示例 {} 条（本次新增 {} 条）、用户 {} 个、工单 5 张",
+                    SeedItems.ALL.size(), SeedItems.EXAMPLES.size(), added, USERS.length);
         }
         return seeded;
     }
@@ -93,34 +97,7 @@ public class SeedData implements ApplicationRunner {
         int idx = 0;
         for (SeedItems.Seed s : SeedItems.ALL) {
             idx++;
-            long catId = categoryId(c, s.category());
-            long author = authorFor(s.category(), idx);
-            long reviewer = "published".equals(s.status()) ? (idx % 2 == 0 ? 6 : 7) : 0;
-            int version = switch (s.status()) {
-                case "pending_review" -> 2;
-                case "archived" -> 3;
-                default -> 1;
-            };
-            int views = 24 + (idx * 37) % 260;
-            int helpful = Math.max(3, (int) (views * (0.28 + (idx % 5) * 0.06)));
-            int unhelpful = (idx * 3) % 9;
-            String created = ts(60 - (idx % 45), 9 + idx % 8, (idx * 7) % 60);
-            String updated = ts(20 - (idx % 18), 10 + idx % 7, (idx * 11) % 60);
-            long id = Db.insert(c, """
-                    INSERT INTO kb_items(category_id,question,answer,steps,dept,channel,basis,tags,source_note,
-                      status,version,author_id,reviewer_id,review_note,views,helpful,unhelpful,created_at,updated_at,published_at)
-                    VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
-                    catId, s.question(), s.answer(), s.steps(), s.dept(), s.channel(), s.basis(), s.tags(), s.source(),
-                    s.status(), version, author, reviewer == 0 ? null : reviewer,
-                    "published".equals(s.status()) ? "内容与来源已核对" : "",
-                    views, helpful, unhelpful, created, updated,
-                    "published".equals(s.status()) ? updated : null);
-
-            String snap = "{\"question\":\"" + s.question().replace("\"", "\\\"") + "\",\"status\":\"" + s.status() + "\"}";
-            Db.exec(c, """
-                    INSERT INTO kb_revisions(item_id,version,action,snapshot,editor_id,note,created_at)
-                    VALUES(?,?,?,?,?,?,?)""",
-                    id, version, "seed", snap, author, "种子数据初始化", created);
+            insertSeedItem(c, s, idx);
         }
 
         seedTickets(c);
@@ -128,9 +105,63 @@ public class SeedData implements ApplicationRunner {
         seedBookmarks(c);
 
         Db.exec(c, "INSERT INTO events(at,actor_id,actor_name,action,target_type,target_id,detail) VALUES(?,?,?,?,?,?,?)",
-                now, 1L, "系统", "system.seed", "system", null, "导入演示数据：" + SeedItems.ALL.size() + " 条知识、5 张工单");
+                now, 1L, "系统", "system.seed", "system", null,
+                "导入演示数据：" + (SeedItems.ALL.size() + SeedItems.EXAMPLES.size()) + " 条知识、5 张工单");
         Db.exec(c, "INSERT INTO meta(k,v) VALUES('seeded_at',?)", now);
         Db.exec(c, "INSERT INTO meta(k,v) VALUES('schema_version','2')");
+    }
+
+    /** 为已有数据库补齐缺失的额外演示样例；按问题文本判重，重复启动不会重复插入。 */
+    private static int ensureExamples() {
+        return Db.tx(c -> {
+            int added = 0;
+            int idx = SeedItems.ALL.size();
+            for (SeedItems.Seed s : SeedItems.EXAMPLES) {
+                idx++;
+                Row exists = Db.one(c, "SELECT id FROM kb_items WHERE question = ?", s.question());
+                if (exists != null) continue;
+                insertSeedItem(c, s, idx);
+                added++;
+            }
+            if (added > 0) {
+                Db.exec(c, "INSERT INTO events(at,actor_id,actor_name,action,target_type,target_id,detail) VALUES(?,?,?,?,?,?,?)",
+                        Config.localNow().format(TS), 1L, "系统", "system.seed.examples", "system", null,
+                        "补充演示样例：" + added + " 条知识（含待审核、草稿、已归档）");
+            }
+            return added;
+        });
+    }
+
+    private static void insertSeedItem(Connection c, SeedItems.Seed s, int idx) throws SQLException {
+        long catId = categoryId(c, s.category());
+        long author = authorFor(s.category(), idx);
+        boolean reviewed = "published".equals(s.status());
+        long reviewer = reviewed ? (idx % 2 == 0 ? 6 : 7) : 0;
+        int version = switch (s.status()) {
+            case "pending_review" -> 2;
+            case "archived" -> 3;
+            default -> 1;
+        };
+        int views = 24 + (idx * 37) % 260;
+        int helpful = Math.max(3, (int) (views * (0.28 + (idx % 5) * 0.06)));
+        int unhelpful = (idx * 3) % 9;
+        String created = ts(60 - (idx % 45), 9 + idx % 8, (idx * 7) % 60);
+        String updated = ts(20 - (idx % 18), 10 + idx % 7, (idx * 11) % 60);
+        long id = Db.insert(c, """
+                INSERT INTO kb_items(category_id,question,answer,steps,dept,channel,basis,tags,source_note,
+                  status,version,author_id,reviewer_id,review_note,views,helpful,unhelpful,created_at,updated_at,published_at)
+                VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+                catId, s.question(), s.answer(), s.steps(), s.dept(), s.channel(), s.basis(), s.tags(), s.source(),
+                s.status(), version, author, reviewer == 0 ? null : reviewer,
+                "published".equals(s.status()) ? "内容与来源已核对" : "",
+                views, helpful, unhelpful, created, updated,
+                "published".equals(s.status()) ? updated : null);
+
+        String snap = "{\"question\":\"" + s.question().replace("\"", "\\\"") + "\",\"status\":\"" + s.status() + "\"}";
+        Db.exec(c, """
+                INSERT INTO kb_revisions(item_id,version,action,snapshot,editor_id,note,created_at)
+                VALUES(?,?,?,?,?,?,?)""",
+                id, version, "seed", snap, author, "种子数据初始化", created);
     }
 
     private static long categoryId(Connection c, String name) throws SQLException {

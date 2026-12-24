@@ -117,7 +117,7 @@ class RequestValidationTest {
 
     @Test
     void askValidation() throws Exception {
-        expect(asPost("20230001", "/api/ask", "{\"question\":\"转专\"}"), 400, "validation", "至少 4 个字");
+        expect(asPost("20230001", "/api/ask", "{\"question\":\"转\"}"), 400, "validation", "至少 2 个字");
         String longQ = "问".repeat(201);
         expect(asPost("20230001", "/api/ask", "{\"question\":\"" + longQ + "\"}"), 400, "validation", "不能超过 200 个字");
         expect(asPost("20230001", "/api/ask/feedback", "{\"ask_id\":99999,\"useful\":true}"), 404, "not_found", "提问记录不存在");
@@ -131,10 +131,10 @@ class RequestValidationTest {
     void knowledgeValidation() throws Exception {
         expect(asPost("jwc01", "/api/kb/items", "{}"), 400, "validation", "请选择分类");
         expect(asPost("jwc01", "/api/kb/items", "{\"category_id\":999}"), 400, "validation", "分类不存在");
-        expect(asPost("jwc01", "/api/kb/items", "{\"category_id\":1,\"question\":\"五个字问题\",\"answer\":\"x\"}"),
-                400, "validation", "问题至少 6 个字");
-        expect(asPost("jwc01", "/api/kb/items", "{\"category_id\":1,\"question\":\"这是一个足够长的问题标题\",\"answer\":\"太短\"}"),
-                400, "validation", "答复至少 30 个字");
+        expect(asPost("jwc01", "/api/kb/items", "{\"category_id\":1,\"question\":\"短\",\"answer\":\"x\"}"),
+                400, "validation", "问题至少 2 个字");
+        expect(asPost("jwc01", "/api/kb/items", "{\"category_id\":1,\"question\":\"这是一个足够长的问题标题\",\"answer\":\"x\"}"),
+                400, "validation", "答复至少 2 个字");
         expect(asPost("jwc01", "/api/kb/items/99999/archive", "{\"version\":1}"), 404, "not_found", "知识条目不存在");
         expect(asGet("jwc01", "/api/kb/items/abc"), 404, "not_found", "资源不存在");
         expect(asGet("jwc01", "/api/kb/items/99999"), 404, "not_found", "知识条目不存在");
@@ -154,7 +154,7 @@ class RequestValidationTest {
 
     @Test
     void ticketValidation() throws Exception {
-        expect(asPost("20230001", "/api/tickets", "{\"question\":\"太短了\"}"), 400, "validation", "至少 8 个字");
+        expect(asPost("20230001", "/api/tickets", "{\"question\":\"短\"}"), 400, "validation", "至少 2 个字");
         expect(asPost("20230001", "/api/tickets", "{\"question\":\"" + "问".repeat(301) + "\"}"), 400, "validation", "不能超过 300 个字");
         expect(asPost("20230001", "/api/tickets", "{\"question\":\"分类不存在时应当报参数错误\",\"category_id\":999}"),
                 400, "validation", "分类不存在");
@@ -172,7 +172,7 @@ class RequestValidationTest {
         assertEquals("conflict", again.errCode());
         assertEquals("accepted", again.body().path("details").path("current_status").asText(), "冲突返回当前状态");
 
-        expect(asPost("jwc01", "/api/tickets/1/answer", "{\"answer\":\"太短\"}"), 400, "validation", "至少 10 个字");
+        expect(asPost("jwc01", "/api/tickets/1/answer", "{\"answer\":\"短\"}"), 400, "validation", "至少 2 个字");
         expect(asPost("20230001", "/api/tickets/1/rate", "{\"rating\":0}"), 400, "validation", "满意度必须是 1-5 星");
         expect(asPost("20230002", "/api/tickets/1/rate", "{\"rating\":5}"), 403, "forbidden", "只能评价自己的工单");
         // 状态不符：工单 #1 已受理但还没答复，不能直接评价

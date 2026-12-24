@@ -23,7 +23,7 @@ public final class QaService {
     public static Map<String, Object> ask(Row user, String question, String channel) {
         if (user == null) throw BusinessException.unauthorized();
         String q = question == null ? "" : question.trim();
-        if (q.length() < 4) throw BusinessException.bad("问题至少 4 个字，说得具体一点更容易命中");
+        if (q.length() < 2) throw BusinessException.bad("问题至少 2 个字，说得具体一点更容易命中");
         if (q.length() > 200) throw BusinessException.bad("问题不能超过 200 个字");
 
         Safety.Hit risk = Safety.check(q);

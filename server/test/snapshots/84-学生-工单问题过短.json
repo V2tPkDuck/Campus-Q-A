@@ -4,7 +4,7 @@
     "ok" : false,
     "error" : {
       "code" : "validation",
-      "message" : "请把问题描述清楚，至少 8 个字"
+      "message" : "请把问题描述清楚，至少 2 个字"
     },
     "details" : { }
   }

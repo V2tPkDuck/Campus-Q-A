@@ -352,7 +352,7 @@ function askQuestion(q) {
 
 async function doAsk() {
   const q = $('#questionInput').value.trim();
-  if (q.length < 4) { toast('问题至少 4 个字，说得具体一点更容易命中', true); return; }
+  if (q.length < 2) { toast('问题至少 2 个字，说得具体一点更容易命中', true); return; }
   const btn = $('#askBtn');
   btn.disabled = true;
   btn.textContent = '检索中…';
@@ -524,7 +524,7 @@ function openTicketModal(question, askId, priority = 'normal') {
     <div class="field">
       <label>问题描述</label>
       <textarea id="tkQuestion" rows="4" maxlength="300">${esc(question || '')}</textarea>
-      <div class="help">至少 8 个字，写清楚时间、地点、已尝试的做法，答复会更快</div>
+      <div class="help">至少 2 个字，写清楚时间、地点、已尝试的做法，答复会更快</div>
     </div>
     <div class="field-row">
       <div class="field">
@@ -548,7 +548,7 @@ function openTicketModal(question, askId, priority = 'normal') {
 
   $('#tkSubmit', box).addEventListener('click', async () => {
     const q = $('#tkQuestion', box).value.trim();
-    if (q.length < 8) { toast('请把问题描述清楚，至少 8 个字', true); return; }
+    if (q.length < 2) { toast('请把问题描述清楚，至少 2 个字', true); return; }
     const btn = $('#tkSubmit', box);
     btn.disabled = true;
     btn.textContent = '提交中…';
@@ -754,7 +754,7 @@ function openAnswerModal(id) {
     <div class="field">
       <label>答复内容</label>
       <textarea id="ansText" rows="6" maxlength="1000" placeholder="例如：请携带学生证到行政楼 205 学籍科办理，工作日 8:30-11:30、13:30-16:30。"></textarea>
-      <div class="help">至少 10 个字；涉及金额、电话请注明“以部门通知为准”</div>
+      <div class="help">至少 2 个字；涉及金额、电话请注明“以部门通知为准”</div>
     </div>
     <div class="modal-foot">
       <button class="ghost-btn" data-close>取消</button>
@@ -762,7 +762,7 @@ function openAnswerModal(id) {
     </div>`, 'narrow');
   $('#ansSubmit', box).addEventListener('click', async () => {
     const a = $('#ansText', box).value.trim();
-    if (a.length < 10) { toast('答复至少 10 个字', true); return; }
+    if (a.length < 2) { toast('答复至少 2 个字', true); return; }
     try {
       await api(`/api/tickets/${id}/answer`, {method: 'POST', body: {answer: a}});
       closeModal(); toast('已答复'); loadTickets(); refreshMe();
@@ -1039,7 +1039,7 @@ function openKbEditor(item) {
     <div class="field">
       <label>答复正文 *</label>
       <textarea id="fAnswer" rows="6" maxlength="2000" placeholder="写清楚适用条件、时间节点、办理方式与例外情况">${esc(item ? item.answer : '')}</textarea>
-      <div class="help">至少 30 个字；不要写“请咨询辅导员”这类空话</div>
+      <div class="help">至少 2 个字；不要写“请咨询辅导员”这类空话</div>
     </div>
     <div class="field">
       <label>办理步骤（每行一步）</label>
@@ -1074,8 +1074,8 @@ function openKbEditor(item) {
       tags: $('#fTags', box).value.trim(),
       source_note: $('#fSource', box).value.trim(),
     };
-    if (body.question.length < 6) { toast('问题至少 6 个字', true); return; }
-    if (body.answer.length < 30) { toast('答复至少 30 个字', true); return; }
+    if (body.question.length < 2) { toast('问题至少 2 个字', true); return; }
+    if (body.answer.length < 2) { toast('答复至少 2 个字', true); return; }
     if (!isNew) body.version = item.version;
     const btn = $('#fSave', box);
     btn.disabled = true; btn.textContent = '保存中…';

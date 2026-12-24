@@ -48,7 +48,7 @@ public final class TicketService {
 
     public static Map<String, Object> create(Row user, Map<String, Object> body) {
         String question = str(body.get("question"));
-        if (question.length() < 8) throw BusinessException.bad("请把问题描述清楚，至少 8 个字");
+        if (question.length() < 2) throw BusinessException.bad("请把问题描述清楚，至少 2 个字");
         if (question.length() > 300) throw BusinessException.bad("问题不能超过 300 个字");
         long categoryId = num(body.get("category_id"), 0);
         if (categoryId > 0 && Db.one("SELECT id FROM categories WHERE id = ?", categoryId) == null) {
@@ -181,7 +181,7 @@ public final class TicketService {
     public static Map<String, Object> answer(Row user, long id, String answer) {
         requireStaff(user);
         String a = answer == null ? "" : answer.trim();
-        if (a.length() < 10) throw BusinessException.bad("答复至少 10 个字，请给出可执行的下一步");
+        if (a.length() < 2) throw BusinessException.bad("答复至少 2 个字，请给出可执行的下一步");
         if (a.length() > 1000) throw BusinessException.bad("答复不能超过 1000 个字");
         conditional(user, id, "accepted", "answered",
                 "UPDATE tickets SET status='answered', answer=?, answer_at=?, assignee_id=COALESCE(assignee_id, ?), updated_at=? WHERE id=? AND status='accepted'",

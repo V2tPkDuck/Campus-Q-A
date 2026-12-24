@@ -38,12 +38,12 @@
         "question" : "在哪查专业培养方案和毕业学分要求？",
         "category_name" : "教务与选课"
       }, {
-        "id" : 6,
-        "question" : "选课和退课在什么时间？",
+        "id" : 70,
+        "question" : "辅修专业怎么报名？平时怎么上课？",
         "category_name" : "教务与选课"
       }, {
-        "id" : 10,
-        "question" : "班级或社团想借公共教室开会，怎么申请？",
+        "id" : 6,
+        "question" : "选课和退课在什么时间？",
         "category_name" : "教务与选课"
       } ],
       "suggestions" : [ ],
