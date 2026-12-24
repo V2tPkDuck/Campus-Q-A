@@ -392,6 +392,34 @@ class WorkflowIntegrationTest {
         TestHttp other = TestHttp.login(port, "20230002");
         TestHttp.Resp detailOther = other.get("/api/tickets/" + id);
         check("其他学生不能查看别人的工单", detailOther.status() == 403);
+
+        // 工单关联提问记录：只能绑定自己的 ask_id
+        TestHttp.Resp ownAsk = other.post("/api/ask", "{\"question\":\"测试提问：工单如何绑定自己的提问记录？\"}");
+        long ownAskId = num(ownAsk.data().get("ask_id"));
+        TestHttp.Resp ownBind = other.post("/api/tickets",
+                "{\"question\":\"测试工单：绑定自己提问记录，验证关联成功。\",\"ask_id\":" + ownAskId + "}");
+        check("绑定自己的提问记录成功", ownBind.status() == 200);
+        eq("绑定后工单状态", "pending", ownBind.data().get("status"));
+
+        TestHttp.Resp studentAsk = student.post("/api/ask", "{\"question\":\"测试提问：用来验证跨用户 ask_id 不会被改写。\"}");
+        long studentAskId = num(studentAsk.data().get("ask_id"));
+        TestHttp.Resp crossBind = other.post("/api/tickets",
+                "{\"question\":\"测试工单：使用他人提问记录 id 建单应被拒绝。\",\"ask_id\":" + studentAskId + "}");
+        eq("传他人 ask_id 返回 400", 400, crossBind.status());
+        eq("跨用户 ask_id 错误码", "validation", crossBind.errCode());
+
+        boolean stillUnbound = true;
+        for (Object o : student.get("/api/ask/logs").dataList()) {
+            Map<?, ?> m = (Map<?, ?>) o;
+            if (num(m.get("id")) == studentAskId) {
+                Object tc = m.get("ticket_code");
+                stillUnbound = tc == null || String.valueOf(tc).isBlank();
+            }
+        }
+        check("学生 A 的提问记录未被改写", stillUnbound);
+        TestHttp.Resp missingAsk = other.post("/api/tickets",
+                "{\"question\":\"测试工单：关联不存在的提问记录 id 应被拒绝。\",\"ask_id\":99999}");
+        eq("传不存在的 ask_id 返回 400", 400, missingAsk.status());
     }
 
     // ------------------------------------------------------------ [9] 并发受理（乐观并发）

@@ -179,6 +179,38 @@ class RequestValidationTest {
         expect(asPost("20230001", "/api/tickets/1/rate", "{\"rating\":5}"), 409, "conflict", "只有已答复的工单可以评价");
         // 未答复的工单不能沉淀为知识
         expect(asPost("jwc01", "/api/tickets/1/to-kb", null), 409, "conflict", "只有已答复或已关闭的工单可以沉淀为知识");
+
+        // 工单关联 ask_id：只能绑定自己的提问记录
+        long askA = asPost("20230001", "/api/ask", "{\"question\":\"测试提问：图书馆占座问题该找哪个部门处理？\"}")
+                .body().path("data").path("ask_id").asLong();
+        assertTrue(askA > 0, "学生 A 提问应返回 ask_id");
+        expect(asPost("20230002", "/api/tickets",
+                "{\"question\":\"拿他人提问记录来建单的测试用例\",\"ask_id\":" + askA + "}"),
+                400, "validation", "提问记录不存在或不属于当前用户");
+        Result logsA = asGet("20230001", "/api/ask/logs");
+        boolean aUnbound = true;
+        for (JsonNode item : logsA.body().path("data")) {
+            if (item.path("id").asLong() == askA) {
+                aUnbound = item.path("ticket_code").asText("").isBlank();
+            }
+        }
+        assertTrue(aUnbound, "学生 A 的提问记录不应被改写绑定");
+        expect(asPost("20230002", "/api/tickets",
+                "{\"question\":\"关联不存在的提问记录来建单的测试\",\"ask_id\":99999}"),
+                400, "validation", "提问记录不存在或不属于当前用户");
+        long askB = asPost("20230002", "/api/ask", "{\"question\":\"测试提问：工单如何绑定自己的提问记录？\"}")
+                .body().path("data").path("ask_id").asLong();
+        Result bound = asPost("20230002", "/api/tickets",
+                "{\"question\":\"绑定自己提问记录的建单测试\",\"ask_id\":" + askB + "}");
+        assertEquals(200, bound.status(), "绑定自己的提问记录应成功");
+        Result logsB = asGet("20230002", "/api/ask/logs");
+        boolean bBound = false;
+        for (JsonNode item : logsB.body().path("data")) {
+            if (item.path("id").asLong() == askB) {
+                bBound = !item.path("ticket_code").asText("").isBlank();
+            }
+        }
+        assertTrue(bBound, "学生 B 的提问记录应绑定到新工单");
     }
 
     // ------------------------------------------------------------ 路由兜底

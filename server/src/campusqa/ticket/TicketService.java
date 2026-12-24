@@ -65,7 +65,9 @@ public final class TicketService {
                     code, user.l("id"), question, categoryId == 0 ? null : categoryId, priority,
                     Config.now(), Config.now());
             if (askId > 0) {
-                Db.exec(c, "UPDATE asks SET ticket_id = ? WHERE id = ?", newId, askId);
+                int bound = Db.exec(c, "UPDATE asks SET ticket_id = ? WHERE id = ? AND user_id = ?",
+                        newId, askId, user.l("id"));
+                if (bound == 0) throw BusinessException.bad("提问记录不存在或不属于当前用户");
             }
             return newId;
         });
