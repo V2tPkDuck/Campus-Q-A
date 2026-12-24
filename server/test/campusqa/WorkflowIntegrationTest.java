@@ -260,12 +260,20 @@ class WorkflowIntegrationTest {
         TestHttp.Resp visible = student.get("/api/kb/items/" + id);
         check("发布后学生可见", visible.status() == 200);
 
+        TestHttp.Resp publishedEdit = staff.put("/api/kb/items/" + id,
+                body.replace("\"category_id\"", "\"version\":3,\"category_id\""));
+        check("已发布条目不能直接修改", publishedEdit.status() == 409);
+
         TestHttp.Resp again = expert.post("/api/kb/items/" + id + "/review",
                 "{\"version\":3,\"action\":\"approve\",\"note\":\"重复审核\"}");
         check("重复审核返回 409", again.status() == 409);
 
         TestHttp.Resp archived = staff.post("/api/kb/items/" + id + "/archive", "{\"version\":3}");
         eq("归档后状态", "archived", archived.data().get("status"));
+
+        TestHttp.Resp archivedEdit = staff.put("/api/kb/items/" + id,
+                body.replace("\"category_id\"", "\"version\":4,\"category_id\""));
+        check("已归档条目不能直接修改", archivedEdit.status() == 409);
 
         TestHttp.Resp gone = student.get("/api/kb/items/" + id);
         check("归档后学生不可见", gone.status() == 404);
